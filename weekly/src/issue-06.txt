@@ -1,0 +1,46 @@
+issue: 6
+from: 2026-09-14
+to: 2026-09-20
+note: Robots in Leeds, books in Birmingham, jazz on the water in Bristol, and a penalty shoot-out that sends Northbridge Rovers to their first final in years. A busy week in short.
+
+## Sport | Rovers reach the County Cup final after a penalty shoot-out
+Emily Clarke | Manchester | 2026-09-19
+Northbridge Rovers are in the County Cup final after beating Millbrook Town 5-4 on penalties. The semi-final ended 1-1, with Callum Price scoring for Rovers in the first half.
+
+Goalkeeper Sam Okafor was the hero, saving two penalties in the shoot-out. Rovers will play Ashworth City in the final in Manchester on Monday 28 September. The club has not won the cup since 2003.
+
+## Science | Litter-picking robot wins the Northern Science Fair contest
+Lucy Moore | Leeds | 2026-09-17
+A team of Year 9 pupils from Kirkstall Academy in Leeds won the first robotics contest at the Northern Science Fair with a robot that picks up litter in parks. The fair attracted more than 20,000 pupils, beating the organisers' forecast of 18,000.
+
+The winning school receives £2,000 for its science department. The opening talk was given by Dr Helen Carter of Avon University.
+
+## Politics | Budget consultation closes with 4,300 responses
+Aisha Rahman | Manchester | 2026-09-16
+The City Council's budget consultation closed with 4,300 responses, the most it has ever received. Sixty-one per cent of the people who answered want libraries protected from cuts. The council will publish its draft budget for 2027/28 on 25 September.
+
+## Society | Bus fares in Manchester capped at £2 until March
+Aisha Rahman | Manchester | 2026-09-18
+Single bus fares in Manchester will be capped at £2 from 1 October until the end of March. Cllr James Whitmore said the cap would cost £3.4m, paid from the council's transport reserves. 'For many families the bus is the only way to get to work,' he said.
+
+## Culture | Midlands Book Fair opens; Margaret Ashdown's talk sells out in 11 minutes
+Lucy Moore | Birmingham | 2026-09-19
+The Midlands Book Fair opened in Birmingham on Saturday. The opening talk by crime writer Margaret Ashdown sold out in eleven minutes when tickets went on sale last month. The fair runs until 28 September at venues across the city centre, with about 4,000 school pupils expected.
+
+## Culture | 64 bands, seven stages and three boats at the Harbourside Jazz Weekend
+Lucy Moore | Bristol | 2026-09-20
+The Harbourside Jazz Weekend brought 64 bands to Bristol, playing on seven stages, three of them on boats moored along the quays. Organisers counted about 25,000 visitors over the two days. Next year's festival will add a stage for young musicians from the city's schools.
+
+## Business | Severn Energy promises a 'major announcement' at the Green Energy Expo
+Daniel Hughes | Bristol | 2026-09-15
+Severn Energy says it will make 'a major announcement for Bristol' at the Green Energy Expo, which runs in the city from 29 September to 1 October. The company has not explained why it bought a large former warehouse site near the docks last month.
+
+# Numbers of the week
+5-4 | Northbridge Rovers' penalty shoot-out win over Millbrook Town
+4,300 | responses to the City Council's budget consultation, a record
+£2 | the cap on single bus fares in Manchester from 1 October
+
+# Coming up
+2026-09-25 | The City Council publishes its draft budget for 2027/28
+2026-09-27 | AI in Business Summit in London
+2026-09-28 | County Cup final: Northbridge Rovers v Ashworth City in Manchester

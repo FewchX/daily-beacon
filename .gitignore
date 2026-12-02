@@ -1,0 +1,27 @@
+# Secrets: the Gemini key lives only in backend/.env (made from backend/.env.example)
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Vite
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+*.log
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# OS and editors
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/

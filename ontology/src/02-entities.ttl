@@ -1,0 +1,433 @@
+@prefix : <http://www.semanticweb.org/student/ontologies/2026/9/news-ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Individuals: sections, tags, places, organisations, people, events, media files.
+# All people, organisations and events are fictional, except the UK Parliament and real place names.
+
+#################################################################
+#    Individuals
+#################################################################
+
+### ---------- Sections ----------
+
+:Politics rdf:type owl:NamedIndividual , :Category ; rdfs:label "Politics"@en .
+:Business rdf:type owl:NamedIndividual , :Category ; rdfs:label "Business"@en .
+:Sport rdf:type owl:NamedIndividual , :Category ; rdfs:label "Sport"@en .
+:Technology rdf:type owl:NamedIndividual , :Category ; rdfs:label "Technology"@en .
+:Culture rdf:type owl:NamedIndividual , :Category ; rdfs:label "Culture"@en .
+:Science rdf:type owl:NamedIndividual , :Category ; rdfs:label "Science"@en .
+:Society rdf:type owl:NamedIndividual , :Category ; rdfs:label "Society"@en .
+
+### ---------- Tags ----------
+
+:tag_Football rdf:type owl:NamedIndividual , :Tag ; rdfs:label "#football"@en .
+:tag_AI rdf:type owl:NamedIndividual , :Tag ; rdfs:label "#AI"@en .
+:tag_Elections rdf:type owl:NamedIndividual , :Tag ; rdfs:label "#elections"@en .
+:tag_CouncilBudget rdf:type owl:NamedIndividual , :Tag ; rdfs:label "#councilbudget"@en .
+:tag_CityFestival rdf:type owl:NamedIndividual , :Tag ; rdfs:label "#cityfestival"@en .
+:tag_Transport rdf:type owl:NamedIndividual , :Tag ; rdfs:label "#transport"@en .
+:tag_Energy rdf:type owl:NamedIndividual , :Tag ; rdfs:label "#energy"@en .
+:tag_Climate rdf:type owl:NamedIndividual , :Tag ; rdfs:label "#climate"@en .
+:tag_Athletics rdf:type owl:NamedIndividual , :Tag ; rdfs:label "#athletics"@en .
+:tag_Books rdf:type owl:NamedIndividual , :Tag ; rdfs:label "#books"@en .
+:tag_Music rdf:type owl:NamedIndividual , :Tag ; rdfs:label "#music"@en .
+:tag_Research rdf:type owl:NamedIndividual , :Tag ; rdfs:label "#research"@en .
+:tag_Startups rdf:type owl:NamedIndividual , :Tag ; rdfs:label "#startups"@en .
+:tag_Housing rdf:type owl:NamedIndividual , :Tag ; rdfs:label "#housing"@en .
+:tag_CostOfLiving rdf:type owl:NamedIndividual , :Tag ; rdfs:label "#costofliving"@en .
+:tag_Education rdf:type owl:NamedIndividual , :Tag ; rdfs:label "#education"@en .
+:tag_LocalNews rdf:type owl:NamedIndividual , :Tag ; rdfs:label "#localnews"@en .
+
+### ---------- Places ----------
+
+:United_Kingdom rdf:type owl:NamedIndividual , :Country ;
+    :hasCapital :London ;
+    rdfs:label "United Kingdom"@en .
+
+:Greater_Manchester rdf:type owl:NamedIndividual , :Region ;
+    :locatedIn :United_Kingdom ;
+    rdfs:label "Greater Manchester"@en .
+
+:West_Midlands rdf:type owl:NamedIndividual , :Region ;
+    :locatedIn :United_Kingdom ;
+    rdfs:label "West Midlands"@en .
+
+:West_Yorkshire rdf:type owl:NamedIndividual , :Region ;
+    :locatedIn :United_Kingdom ;
+    rdfs:label "West Yorkshire"@en .
+
+:Merseyside rdf:type owl:NamedIndividual , :Region ;
+    :locatedIn :United_Kingdom ;
+    rdfs:label "Merseyside"@en .
+
+:South_West_England rdf:type owl:NamedIndividual , :Region ;
+    :locatedIn :United_Kingdom ;
+    rdfs:label "South West England"@en .
+
+:Manchester rdf:type owl:NamedIndividual , :City ;
+    :locatedIn :Greater_Manchester ;
+    rdfs:label "Manchester"@en ;
+    rdfs:comment "Only \"Manchester is located in Greater Manchester\" is asserted. The reasoner infers that Manchester is in the United Kingdom, because locatedIn is transitive."@en .
+
+:London rdf:type owl:NamedIndividual , :City ;
+    :locatedIn :United_Kingdom ;
+    rdfs:label "London"@en .
+
+:Birmingham rdf:type owl:NamedIndividual , :City ;
+    :locatedIn :West_Midlands ;
+    rdfs:label "Birmingham"@en .
+
+:Leeds rdf:type owl:NamedIndividual , :City ;
+    :locatedIn :West_Yorkshire ;
+    rdfs:label "Leeds"@en .
+
+:Liverpool rdf:type owl:NamedIndividual , :City ;
+    :locatedIn :Merseyside ;
+    rdfs:label "Liverpool"@en .
+
+:Bristol rdf:type owl:NamedIndividual , :City ;
+    :locatedIn :South_West_England ;
+    rdfs:label "Bristol"@en .
+
+### ---------- Organisations ----------
+
+:DailyBeacon rdf:type owl:NamedIndividual , :NewsWebsite ;
+    :url "https://dailybeacon.example/"^^xsd:anyURI ;
+    :foundedYear 2015 ;
+    :basedIn :London ;
+    rdfs:label "The Daily Beacon"@en .
+
+:PressLine rdf:type owl:NamedIndividual , :NewsAgency ;
+    :url "https://pressline.example/"^^xsd:anyURI ;
+    :foundedYear 2008 ;
+    :basedIn :London ;
+    rdfs:label "PressLine news agency"@en .
+
+:TechNova rdf:type owl:NamedIndividual , :Company ;
+    :foundedYear 2019 ;
+    :basedIn :Manchester ;
+    rdfs:label "TechNova Ltd"@en .
+
+:Severn_Energy rdf:type owl:NamedIndividual , :Company ;
+    :foundedYear 2012 ;
+    :basedIn :Bristol ;
+    rdfs:label "Severn Energy Ltd"@en .
+
+:Pennine_Rail rdf:type owl:NamedIndividual , :Company ;
+    :foundedYear 2017 ;
+    :basedIn :Leeds ;
+    rdfs:label "Pennine Rail"@en .
+
+:CityCouncil rdf:type owl:NamedIndividual , :GovernmentBody ;
+    :basedIn :Manchester ;
+    rdfs:label "City Council"@en .
+
+:UK_Parliament rdf:type owl:NamedIndividual , :GovernmentBody ;
+    :basedIn :London ;
+    rdfs:label "UK Parliament"@en .
+
+:Northbridge_Rovers rdf:type owl:NamedIndividual , :SportsClub ;
+    :foundedYear 1898 ;
+    :basedIn :Manchester ;
+    rdfs:label "Northbridge Rovers FC"@en .
+
+:Harbour_Town_FC rdf:type owl:NamedIndividual , :SportsClub ;
+    :foundedYear 1902 ;
+    :basedIn :Liverpool ;
+    rdfs:label "Harbour Town FC"@en .
+
+:Aire_Valley_Harriers rdf:type owl:NamedIndividual , :SportsClub ;
+    :foundedYear 1931 ;
+    :basedIn :Leeds ;
+    rdfs:label "Aire Valley Harriers"@en .
+
+:Avon_University rdf:type owl:NamedIndividual , :University ;
+    :foundedYear 1909 ;
+    :basedIn :Bristol ;
+    rdfs:label "Avon University"@en .
+
+:Hearth_Food_Bank rdf:type owl:NamedIndividual , :Charity ;
+    :foundedYear 2011 ;
+    :basedIn :Birmingham ;
+    rdfs:label "Hearth & Home Food Bank"@en .
+
+### ---------- People: Daily Beacon staff ----------
+
+:Emily_Clarke rdf:type owl:NamedIndividual , :Journalist ;
+    :fullName "Emily Clarke" ;
+    :worksFor :DailyBeacon ;
+    rdfs:label "Emily Clarke"@en ;
+    rdfs:comment "Sport and politics reporter."@en .
+
+:Oliver_Bennett rdf:type owl:NamedIndividual , :Journalist ;
+    :fullName "Oliver Bennett" ;
+    :worksFor :DailyBeacon ;
+    rdfs:label "Oliver Bennett"@en ;
+    rdfs:comment "Technology and business correspondent."@en .
+
+:Aisha_Rahman rdf:type owl:NamedIndividual , :Journalist ;
+    :fullName "Aisha Rahman" ;
+    :worksFor :DailyBeacon ;
+    rdfs:label "Aisha Rahman"@en ;
+    rdfs:comment "Political and social affairs reporter."@en .
+
+:Daniel_Hughes rdf:type owl:NamedIndividual , :Journalist ;
+    :fullName "Daniel Hughes" ;
+    :worksFor :DailyBeacon ;
+    rdfs:label "Daniel Hughes"@en ;
+    rdfs:comment "Business and energy correspondent."@en .
+
+:Lucy_Moore rdf:type owl:NamedIndividual , :Journalist ;
+    :fullName "Lucy Moore" ;
+    :worksFor :DailyBeacon ;
+    rdfs:label "Lucy Moore"@en ;
+    rdfs:comment "Science and culture reporter."@en .
+
+:Richard_Hale rdf:type owl:NamedIndividual , :ChiefEditor ;
+    :fullName "Richard Hale" ;
+    :worksFor :DailyBeacon ;
+    rdfs:label "Richard Hale"@en .
+
+:Martin_Doyle rdf:type owl:NamedIndividual , :Editor ;
+    :fullName "Martin Doyle" ;
+    :worksFor :DailyBeacon ;
+    rdfs:label "Martin Doyle"@en ;
+    rdfs:comment "News editor."@en .
+
+:Grace_Holloway rdf:type owl:NamedIndividual , :Photographer ;
+    :fullName "Grace Holloway" ;
+    :worksFor :DailyBeacon ;
+    rdfs:label "Grace Holloway"@en .
+
+### ---------- People: experts ----------
+
+:Helen_Carter rdf:type owl:NamedIndividual , :Expert ;
+    :fullName "Dr Helen Carter" ;
+    :worksFor :Avon_University ;
+    :participatesIn :AISummit2026 , :NorthernScienceFair2026 ;
+    rdfs:label "Dr Helen Carter"@en ;
+    rdfs:comment "AI researcher at Avon University. Nothing says directly that she is a newsmaker: this is inferred because she is the interviewee in an interview."@en .
+
+:Alan_Reeves rdf:type owl:NamedIndividual , :Expert ;
+    :fullName "Prof Alan Reeves" ;
+    :worksFor :Avon_University ;
+    :participatesIn :BatteryStudy2026 ;
+    rdfs:label "Prof Alan Reeves"@en ;
+    rdfs:comment "Materials scientist who leads the Avon University battery team."@en .
+
+:Nina_Patel rdf:type owl:NamedIndividual , :Expert ;
+    :fullName "Dr Nina Patel" ;
+    rdfs:label "Dr Nina Patel"@en ;
+    rdfs:comment "Independent economist specialising in household finances."@en .
+
+### ---------- People: public figures ----------
+
+:James_Whitmore rdf:type owl:NamedIndividual , :Politician ;
+    :fullName "James Whitmore" ;
+    :worksFor :CityCouncil ;
+    :participatesIn :CouncilByElection2026 ;
+    rdfs:label "Cllr James Whitmore"@en .
+
+:Edward_Fenwick rdf:type owl:NamedIndividual , :Politician ;
+    :fullName "Edward Fenwick" ;
+    :worksFor :UK_Parliament ;
+    :participatesIn :RailFaresDebate2026 ;
+    rdfs:label "Edward Fenwick MP"@en ;
+    rdfs:comment "Backbench MP for a northern constituency who campaigns on rail fares."@en .
+
+:Tom_Hargreaves rdf:type owl:NamedIndividual , :Athlete ;
+    :fullName "Tom Hargreaves" ;
+    :worksFor :Northbridge_Rovers ;
+    :participatesIn :CountyCupFinal2026 , :LeagueMatch_HarbourTown_Rovers ;
+    rdfs:label "Tom Hargreaves"@en .
+
+:Kieran_Walsh rdf:type owl:NamedIndividual , :Athlete ;
+    :fullName "Kieran Walsh" ;
+    :worksFor :Harbour_Town_FC ;
+    :participatesIn :LeagueMatch_HarbourTown_Rovers ;
+    rdfs:label "Kieran Walsh"@en .
+
+:Megan_Ross rdf:type owl:NamedIndividual , :Athlete ;
+    :fullName "Megan Ross" ;
+    :worksFor :Aire_Valley_Harriers ;
+    :participatesIn :NorthernHalfMarathon2026 ;
+    rdfs:label "Megan Ross"@en .
+
+:Priya_Shah rdf:type owl:NamedIndividual , :Businessperson ;
+    :fullName "Priya Shah" ;
+    :worksFor :TechNova ;
+    :participatesIn :AISummit2026 , :TechNovaLaunch2026 ;
+    rdfs:label "Priya Shah"@en ;
+    rdfs:comment "Chief executive of TechNova."@en .
+
+:Mark_Ellison rdf:type owl:NamedIndividual , :Businessperson ;
+    :fullName "Mark Ellison" ;
+    :worksFor :Severn_Energy ;
+    :participatesIn :GreenEnergyExpo2026 ;
+    rdfs:label "Mark Ellison"@en ;
+    rdfs:comment "Chief executive of Severn Energy."@en .
+
+:Laura_Bishop rdf:type owl:NamedIndividual , :Businessperson ;
+    :fullName "Laura Bishop" ;
+    :worksFor :Pennine_Rail ;
+    rdfs:label "Laura Bishop"@en ;
+    rdfs:comment "Managing director of Pennine Rail."@en .
+
+### ---------- People: readers ----------
+
+:Jack_Wilson rdf:type owl:NamedIndividual , :Reader ;
+    :fullName "Jack Wilson" ;
+    rdfs:label "Jack Wilson"@en .
+
+:Chloe_Evans rdf:type owl:NamedIndividual , :Reader ;
+    :fullName "Chloe Evans" ;
+    rdfs:label "Chloe Evans"@en .
+
+:Hannah_Brooks rdf:type owl:NamedIndividual , :Reader ;
+    :fullName "Hannah Brooks" ;
+    rdfs:label "Hannah Brooks"@en .
+
+:Ben_Taylor rdf:type owl:NamedIndividual , :Reader ;
+    :fullName "Ben Taylor" ;
+    rdfs:label "Ben Taylor"@en .
+
+:Omar_Farouk rdf:type owl:NamedIndividual , :Reader ;
+    :fullName "Omar Farouk" ;
+    rdfs:label "Omar Farouk"@en .
+
+### ---------- Events ----------
+
+:CountyCupFinal2026 rdf:type owl:NamedIndividual , :SportsEvent ;
+    :tookPlaceIn :Manchester ;
+    rdfs:label "County Cup Final 2026"@en .
+
+:LeagueMatch_HarbourTown_Rovers rdf:type owl:NamedIndividual , :SportsEvent ;
+    :tookPlaceIn :Liverpool ;
+    rdfs:label "Harbour Town v Northbridge Rovers, October 2026"@en .
+
+:NorthernHalfMarathon2026 rdf:type owl:NamedIndividual , :SportsEvent ;
+    :tookPlaceIn :Leeds ;
+    rdfs:label "Northern Half Marathon 2026"@en .
+
+:CouncilByElection2026 rdf:type owl:NamedIndividual , :PoliticalEvent ;
+    :tookPlaceIn :Manchester ;
+    rdfs:label "City Council by-election 2026"@en .
+
+:RailFaresDebate2026 rdf:type owl:NamedIndividual , :PoliticalEvent ;
+    :tookPlaceIn :London ;
+    rdfs:label "Commons debate on rail fares 2026"@en .
+
+:CityFestival2026 rdf:type owl:NamedIndividual , :CulturalEvent ;
+    :tookPlaceIn :Manchester ;
+    rdfs:label "City Summer Festival 2026"@en .
+
+:MidlandsBookFair2026 rdf:type owl:NamedIndividual , :CulturalEvent ;
+    :tookPlaceIn :Birmingham ;
+    rdfs:label "Midlands Book Fair 2026"@en .
+
+:HarbourJazzWeekend2026 rdf:type owl:NamedIndividual , :CulturalEvent ;
+    :tookPlaceIn :Bristol ;
+    rdfs:label "Harbourside Jazz Weekend 2026"@en .
+
+:AISummit2026 rdf:type owl:NamedIndividual , :BusinessEvent ;
+    :tookPlaceIn :London ;
+    rdfs:label "AI in Business Summit 2026"@en .
+
+:TechNovaLaunch2026 rdf:type owl:NamedIndividual , :BusinessEvent ;
+    :tookPlaceIn :Manchester ;
+    rdfs:label "TechNova product launch 2026"@en .
+
+:GreenEnergyExpo2026 rdf:type owl:NamedIndividual , :BusinessEvent ;
+    :tookPlaceIn :Bristol ;
+    rdfs:label "Green Energy Expo 2026"@en .
+
+:BatteryStudy2026 rdf:type owl:NamedIndividual , :ScientificEvent ;
+    :tookPlaceIn :Bristol ;
+    rdfs:label "Avon University fast-charging battery study 2026"@en .
+
+:NorthernScienceFair2026 rdf:type owl:NamedIndividual , :ScientificEvent ;
+    :tookPlaceIn :Leeds ;
+    rdfs:label "Northern Science Fair 2026"@en .
+
+:LeedsSignalFailure2026 rdf:type owl:NamedIndividual , :Incident ;
+    :tookPlaceIn :Leeds ;
+    rdfs:label "Signal failure on the Leeds line, October 2026"@en .
+
+:BirminghamWaterMain2026 rdf:type owl:NamedIndividual , :Incident ;
+    :tookPlaceIn :Birmingham ;
+    rdfs:label "Burst water main in Birmingham city centre, October 2026"@en .
+
+### ---------- Media files ----------
+
+:photo_001 rdf:type owl:NamedIndividual , :Photo ;
+    :url "https://dailybeacon.example/media/photo_001.jpg"^^xsd:anyURI ;
+    rdfs:label "Photo: Northbridge Rovers players lifting the cup"@en .
+
+:photo_002 rdf:type owl:NamedIndividual , :Photo ;
+    :url "https://dailybeacon.example/media/photo_002.jpg"^^xsd:anyURI ;
+    rdfs:label "Photo: fireworks over the city"@en .
+
+:photo_003 rdf:type owl:NamedIndividual , :Photo ;
+    :url "https://dailybeacon.example/media/photo_003.jpg"^^xsd:anyURI ;
+    rdfs:label "Photo: open-air concert in the city centre"@en .
+
+:photo_004 rdf:type owl:NamedIndividual , :Photo ;
+    :url "https://dailybeacon.example/media/photo_004.jpg"^^xsd:anyURI ;
+    rdfs:label "Photo: runners crossing the Leeds start line"@en .
+
+:photo_005 rdf:type owl:NamedIndividual , :Photo ;
+    :url "https://dailybeacon.example/media/photo_005.jpg"^^xsd:anyURI ;
+    rdfs:label "Photo: Megan Ross breaking the tape"@en .
+
+:photo_006 rdf:type owl:NamedIndividual , :Photo ;
+    :url "https://dailybeacon.example/media/photo_006.jpg"^^xsd:anyURI ;
+    rdfs:label "Photo: a quartet playing on the Bristol harbourside"@en .
+
+:photo_007 rdf:type owl:NamedIndividual , :Photo ;
+    :url "https://dailybeacon.example/media/photo_007.jpg"^^xsd:anyURI ;
+    rdfs:label "Photo: crowds on the quayside at dusk"@en .
+
+:photo_008 rdf:type owl:NamedIndividual , :Photo ;
+    :url "https://dailybeacon.example/media/photo_008.jpg"^^xsd:anyURI ;
+    rdfs:label "Photo: water flowing down a Birmingham street"@en .
+
+:photo_009 rdf:type owl:NamedIndividual , :Photo ;
+    :url "https://dailybeacon.example/media/photo_009.jpg"^^xsd:anyURI ;
+    rdfs:label "Photo: engineers repairing the burst main"@en .
+
+:video_001 rdf:type owl:NamedIndividual , :Video ;
+    :url "https://dailybeacon.example/media/video_001.mp4"^^xsd:anyURI ;
+    :durationSeconds 180 ;
+    rdfs:label "Video: County Cup final highlights"@en .
+
+:video_002 rdf:type owl:NamedIndividual , :Video ;
+    :url "https://dailybeacon.example/media/video_002.mp4"^^xsd:anyURI ;
+    :durationSeconds 145 ;
+    rdfs:label "Video: TechNova's AI assistant demonstration"@en .
+
+:video_003 rdf:type owl:NamedIndividual , :Video ;
+    :url "https://dailybeacon.example/media/video_003.mp4"^^xsd:anyURI ;
+    :durationSeconds 210 ;
+    rdfs:label "Video: inside the Avon University battery lab"@en .
+
+:audio_001 rdf:type owl:NamedIndividual , :Audio ;
+    :url "https://dailybeacon.example/media/audio_001.mp3"^^xsd:anyURI ;
+    :durationSeconds 1560 ;
+    rdfs:label "Audio: The Beacon Briefing, episode 42"@en .
+
+:audio_002 rdf:type owl:NamedIndividual , :Audio ;
+    :url "https://dailybeacon.example/media/audio_002.mp3"^^xsd:anyURI ;
+    :durationSeconds 1740 ;
+    rdfs:label "Audio: The Beacon Briefing, episode 43"@en .
+
+:audio_003 rdf:type owl:NamedIndividual , :Audio ;
+    :url "https://dailybeacon.example/media/audio_003.mp3"^^xsd:anyURI ;
+    :durationSeconds 1380 ;
+    rdfs:label "Audio: The Beacon Briefing, episode 44"@en .
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Politics :Business :Sport :Technology :Culture :Science :Society )
+] .

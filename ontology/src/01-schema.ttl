@@ -1,0 +1,853 @@
+@prefix : <http://www.semanticweb.org/student/ontologies/2026/9/news-ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Schema: ontology header, properties, classes and class axioms.
+
+<http://www.semanticweb.org/student/ontologies/2026/9/news-ontology> rdf:type owl:Ontology ;
+    rdfs:label "News Website Ontology"@en ;
+    rdfs:comment "A teaching ontology of a British news website: publications, sections, tags, authors, people in the news, organisations, events, places, reader comments and media files. All people, organisations and news stories are fictional."@en .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+:hasAuthor rdf:type owl:ObjectProperty ;
+    owl:inverseOf :isAuthorOf ;
+    rdfs:domain :Publication ;
+    rdfs:range :Person ;
+    rdfs:label "has author"@en ;
+    rdfs:comment "Links a publication to the person who wrote it."@en .
+
+:isAuthorOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Publication ;
+    rdfs:label "is author of"@en ;
+    rdfs:comment "Inverse of hasAuthor. It is not asserted by hand: the reasoner infers it."@en .
+
+:editedBy rdf:type owl:ObjectProperty ;
+    owl:inverseOf :edits ;
+    rdfs:domain :Publication ;
+    rdfs:range :Editor ;
+    rdfs:label "edited by"@en .
+
+:edits rdf:type owl:ObjectProperty ;
+    rdfs:domain :Editor ;
+    rdfs:range :Publication ;
+    rdfs:label "edits"@en .
+
+:hasCategory rdf:type owl:ObjectProperty ;
+    owl:inverseOf :isCategoryOf ;
+    rdfs:domain :Publication ;
+    rdfs:range :Category ;
+    rdfs:label "has section"@en ;
+    rdfs:comment "Links a publication to the section of the website it belongs to (Politics, Sport, etc.)."@en .
+
+:isCategoryOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :Category ;
+    rdfs:range :Publication ;
+    rdfs:label "is section of"@en .
+
+:hasTag rdf:type owl:ObjectProperty ;
+    owl:inverseOf :isTagOf ;
+    rdfs:domain :Publication ;
+    rdfs:range :Tag ;
+    rdfs:label "has tag"@en .
+
+:isTagOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :Tag ;
+    rdfs:range :Publication ;
+    rdfs:label "is tag of"@en .
+
+:mentions rdf:type owl:ObjectProperty ;
+    owl:inverseOf :mentionedIn ;
+    rdfs:domain :Publication ;
+    rdfs:range [ rdf:type owl:Class ;
+                 owl:unionOf ( :Person :Organisation )
+               ] ;
+    rdfs:label "mentions"@en ;
+    rdfs:comment "Links a publication to a person or an organisation it talks about."@en .
+
+:mentionedIn rdf:type owl:ObjectProperty ;
+    rdfs:domain [ rdf:type owl:Class ;
+                  owl:unionOf ( :Person :Organisation )
+                ] ;
+    rdfs:range :Publication ;
+    rdfs:label "mentioned in"@en .
+
+:hasInterviewee rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf :mentions ;
+    rdfs:domain :Interview ;
+    rdfs:range :Person ;
+    rdfs:label "has interviewee"@en ;
+    rdfs:comment "Links an interview to the person being interviewed. It is a sub-property of mentions, so an interviewee is automatically treated as mentioned."@en .
+
+:aboutEvent rdf:type owl:ObjectProperty ;
+    owl:inverseOf :coveredIn ;
+    rdfs:domain :Publication ;
+    rdfs:range :Event ;
+    rdfs:label "about event"@en .
+
+:coveredIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Event ;
+    rdfs:range :Publication ;
+    rdfs:label "covered in"@en .
+
+:hasSource rdf:type owl:ObjectProperty ;
+    owl:inverseOf :isSourceOf ;
+    rdfs:domain :Publication ;
+    rdfs:range :NewsAgency ;
+    rdfs:label "has source"@en .
+
+:isSourceOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :NewsAgency ;
+    rdfs:range :Publication ;
+    rdfs:label "is source of"@en .
+
+:publishedOn rdf:type owl:ObjectProperty , owl:FunctionalProperty ;
+    owl:inverseOf :publishes ;
+    rdfs:domain :Publication ;
+    rdfs:range :NewsWebsite ;
+    rdfs:label "published on"@en ;
+    rdfs:comment "Functional property: a publication is published on one news website only."@en .
+
+:publishes rdf:type owl:ObjectProperty ;
+    rdfs:domain :NewsWebsite ;
+    rdfs:range :Publication ;
+    rdfs:label "publishes"@en .
+
+:worksFor rdf:type owl:ObjectProperty ;
+    owl:inverseOf :employs ;
+    rdfs:domain :Person ;
+    rdfs:range :Organisation ;
+    rdfs:label "works for"@en .
+
+:employs rdf:type owl:ObjectProperty ;
+    rdfs:domain :Organisation ;
+    rdfs:range :Person ;
+    rdfs:label "employs"@en .
+
+:hasComment rdf:type owl:ObjectProperty ;
+    owl:inverseOf :commentOn ;
+    rdfs:domain :Publication ;
+    rdfs:range :Comment ;
+    rdfs:label "has comment"@en .
+
+:commentOn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Comment ;
+    rdfs:range :Publication ;
+    rdfs:label "comment on"@en .
+
+:writtenBy rdf:type owl:ObjectProperty ;
+    owl:inverseOf :wroteComment ;
+    rdfs:domain :Comment ;
+    rdfs:range :Person ;
+    rdfs:label "written by"@en .
+
+:wroteComment rdf:type owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Comment ;
+    rdfs:label "wrote comment"@en .
+
+:hasMedia rdf:type owl:ObjectProperty ;
+    rdfs:domain :Publication ;
+    rdfs:range :MediaFile ;
+    rdfs:label "has media"@en .
+
+:relatedTo rdf:type owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:domain :Publication ;
+    rdfs:range :Publication ;
+    rdfs:label "related to"@en ;
+    rdfs:comment "Symmetric property (\"Read more\"): if A is related to B, then B is related to A."@en .
+
+:tookPlaceIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Event ;
+    rdfs:range :Location ;
+    rdfs:label "took place in"@en .
+
+:locatedIn rdf:type owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain :Location ;
+    rdfs:range :Location ;
+    rdfs:label "located in"@en ;
+    rdfs:comment "Transitive property: Manchester is in Greater Manchester and Greater Manchester is in the United Kingdom, so Manchester is in the United Kingdom."@en .
+
+:basedIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Organisation ;
+    rdfs:range :Location ;
+    rdfs:label "based in"@en ;
+    rdfs:comment "Links an organisation to the place where its head office is."@en .
+
+:hasCapital rdf:type owl:ObjectProperty ;
+    rdfs:domain :Country ;
+    rdfs:range :City ;
+    rdfs:label "has capital"@en .
+
+:participatesIn rdf:type owl:ObjectProperty ;
+    owl:inverseOf :hasParticipant ;
+    rdfs:domain :Person ;
+    rdfs:range :Event ;
+    rdfs:label "participates in"@en .
+
+:hasParticipant rdf:type owl:ObjectProperty ;
+    rdfs:domain :Event ;
+    rdfs:range :Person ;
+    rdfs:label "has participant"@en .
+
+#################################################################
+#    Data Properties
+#################################################################
+
+:title rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Publication ;
+    rdfs:range xsd:string ;
+    rdfs:label "headline"@en .
+
+:publicationDate rdf:type owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Publication ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "publication date"@en .
+
+:viewsCount rdf:type owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Publication ;
+    rdfs:range xsd:integer ;
+    rdfs:label "number of views"@en .
+
+:readingTimeMinutes rdf:type owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Publication ;
+    rdfs:range xsd:integer ;
+    rdfs:label "reading time (minutes)"@en .
+
+:isBreaking rdf:type owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Publication ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "is breaking"@en .
+
+:url rdf:type owl:DatatypeProperty ;
+    rdfs:domain [ rdf:type owl:Class ;
+                  owl:unionOf ( :Publication :Organisation :MediaFile )
+                ] ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "web address"@en .
+
+:fullName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string ;
+    rdfs:label "full name"@en .
+
+:commentText rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Comment ;
+    rdfs:range xsd:string ;
+    rdfs:label "comment text"@en .
+
+:foundedYear rdf:type owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Organisation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "year founded"@en .
+
+:durationSeconds rdf:type owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :MediaFile ;
+    rdfs:range xsd:integer ;
+    rdfs:label "duration (seconds)"@en .
+
+:summary rdf:type owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Publication ;
+    rdfs:range xsd:string ;
+    rdfs:label "summary"@en ;
+    rdfs:comment "A one- or two-sentence standfirst shown under the headline."@en .
+
+:body rdf:type owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Publication ;
+    rdfs:range xsd:string ;
+    rdfs:label "body text"@en ;
+    rdfs:comment "The full text of the publication (for a podcast or video: the show notes)."@en .
+
+#################################################################
+#    Classes
+#################################################################
+
+### ---------- Publications ----------
+
+:Publication rdf:type owl:Class ;
+    rdfs:subClassOf
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasAuthor ;
+          owl:someValuesFrom :Person ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasCategory ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :Category ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :publishedOn ;
+          owl:someValuesFrom :NewsWebsite ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :title ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:string ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasTag ;
+          owl:maxQualifiedCardinality "5"^^xsd:nonNegativeInteger ;
+          owl:onClass :Tag ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :summary ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:string ] ;
+    rdfs:label "Publication"@en ;
+    rdfs:comment "Any piece of content on the news website. Every publication has an author, exactly one section, exactly one headline, exactly one summary, at most five tags, and is published on a news website."@en .
+
+:NewsArticle rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasTag ;
+          owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :Tag ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :aboutEvent ;
+          owl:someValuesFrom :Event ] ;
+    rdfs:label "News article"@en ;
+    rdfs:comment "A short report about an event. It has at least one tag."@en .
+
+:Interview rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasInterviewee ;
+          owl:someValuesFrom :Person ] ;
+    rdfs:label "Interview"@en .
+
+:Analysis rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :readingTimeMinutes ;
+          owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                               owl:onDatatype xsd:integer ;
+                               owl:withRestrictions ( [ xsd:minInclusive 10 ] ) ] ] ;
+    rdfs:label "Analysis"@en ;
+    rdfs:comment "An in-depth analytical piece that takes at least 10 minutes to read. The reasoner therefore infers that every Analysis is a LongRead."@en .
+
+:OpinionColumn rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasAuthor ;
+          owl:someValuesFrom [ rdf:type owl:Class ;
+                               owl:unionOf ( :MediaStaff :Expert ) ] ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasAuthor ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :Person ] ;
+    rdfs:label "Opinion column"@en ;
+    rdfs:comment "An opinion piece with exactly one author: either a member of staff or a guest expert."@en .
+
+:Multimedia rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasMedia ;
+          owl:someValuesFrom :MediaFile ] ;
+    rdfs:label "Multimedia"@en .
+
+:PhotoReport rdf:type owl:Class ;
+    rdfs:subClassOf :Multimedia ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasMedia ;
+          owl:someValuesFrom :Photo ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasMedia ;
+          owl:allValuesFrom :Photo ] ;
+    rdfs:label "Photo report"@en ;
+    rdfs:comment "An \"In pictures\" story: it contains at least one photo (some) and nothing but photos (only)."@en .
+
+:VideoReport rdf:type owl:Class ;
+    rdfs:subClassOf :Multimedia ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasMedia ;
+          owl:someValuesFrom :Video ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasMedia ;
+          owl:allValuesFrom :Video ] ;
+    rdfs:label "Video report"@en .
+
+:Podcast rdf:type owl:Class ;
+    rdfs:subClassOf :Multimedia ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasMedia ;
+          owl:someValuesFrom :Audio ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasMedia ;
+          owl:allValuesFrom :Audio ] ;
+    rdfs:label "Podcast"@en .
+
+### Defined classes: the reasoner works out which individuals belong to them
+
+:BreakingNews rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    owl:equivalentClass [ rdf:type owl:Class ;
+                          owl:intersectionOf ( :Publication
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty :isBreaking ;
+                                                 owl:hasValue true ] ) ] ;
+    rdfs:label "Breaking news"@en ;
+    rdfs:comment "Defined class: any publication whose isBreaking value is true."@en .
+
+:PopularPublication rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    owl:equivalentClass [ rdf:type owl:Class ;
+                          owl:intersectionOf ( :Publication
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty :viewsCount ;
+                                                 owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                      owl:onDatatype xsd:integer ;
+                                                                      owl:withRestrictions ( [ xsd:minInclusive 10000 ] ) ] ] ) ] ;
+    rdfs:label "Popular publication"@en ;
+    rdfs:comment "Defined class: a publication with 10,000 views or more."@en .
+
+:LongRead rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    owl:equivalentClass [ rdf:type owl:Class ;
+                          owl:intersectionOf ( :Publication
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty :readingTimeMinutes ;
+                                                 owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                      owl:onDatatype xsd:integer ;
+                                                                      owl:withRestrictions ( [ xsd:minInclusive 10 ] ) ] ] ) ] ;
+    rdfs:label "Long read"@en ;
+    rdfs:comment "Defined class: a publication that takes 10 minutes or more to read."@en .
+
+:SportNews rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    owl:equivalentClass [ rdf:type owl:Class ;
+                          owl:intersectionOf ( :Publication
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty :hasCategory ;
+                                                 owl:hasValue :Sport ] ) ] ;
+    rdfs:label "Sport news"@en .
+
+:PoliticsNews rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    owl:equivalentClass [ rdf:type owl:Class ;
+                          owl:intersectionOf ( :Publication
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty :hasCategory ;
+                                                 owl:hasValue :Politics ] ) ] ;
+    rdfs:label "Politics news"@en .
+
+:BusinessNews rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    owl:equivalentClass [ rdf:type owl:Class ;
+                          owl:intersectionOf ( :Publication
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty :hasCategory ;
+                                                 owl:hasValue :Business ] ) ] ;
+    rdfs:label "Business news"@en .
+
+:TechNews rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    owl:equivalentClass [ rdf:type owl:Class ;
+                          owl:intersectionOf ( :Publication
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty :hasCategory ;
+                                                 owl:hasValue :Technology ] ) ] ;
+    rdfs:label "Technology news"@en .
+
+:CultureNews rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    owl:equivalentClass [ rdf:type owl:Class ;
+                          owl:intersectionOf ( :Publication
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty :hasCategory ;
+                                                 owl:hasValue :Culture ] ) ] ;
+    rdfs:label "Culture news"@en .
+
+:ScienceNews rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    owl:equivalentClass [ rdf:type owl:Class ;
+                          owl:intersectionOf ( :Publication
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty :hasCategory ;
+                                                 owl:hasValue :Science ] ) ] ;
+    rdfs:label "Science news"@en .
+
+:SocietyNews rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    owl:equivalentClass [ rdf:type owl:Class ;
+                          owl:intersectionOf ( :Publication
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty :hasCategory ;
+                                                 owl:hasValue :Society ] ) ] ;
+    rdfs:label "Society news"@en .
+
+### ---------- People ----------
+
+:Person rdf:type owl:Class ;
+    rdfs:subClassOf
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :fullName ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:string ] ;
+    rdfs:label "Person"@en ;
+    rdfs:comment "Any person: a member of staff, an expert, a public figure or a reader. Every person has exactly one full name."@en .
+
+:MediaStaff rdf:type owl:Class ;
+    rdfs:subClassOf :Person ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :worksFor ;
+          owl:someValuesFrom :MediaOutlet ] ;
+    rdfs:label "Media staff"@en .
+
+:Journalist rdf:type owl:Class ;
+    rdfs:subClassOf :MediaStaff ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :isAuthorOf ;
+          owl:someValuesFrom :Publication ] ;
+    rdfs:label "Journalist"@en ;
+    rdfs:comment "A member of staff who writes publications. The reasoner infers that every journalist is an Author."@en .
+
+:Editor rdf:type owl:Class ;
+    rdfs:subClassOf :MediaStaff ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :edits ;
+          owl:someValuesFrom :Publication ] ;
+    rdfs:label "Editor"@en .
+
+:ChiefEditor rdf:type owl:Class ;
+    rdfs:subClassOf :Editor ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :worksFor ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :NewsWebsite ] ;
+    rdfs:label "Editor-in-chief"@en ;
+    rdfs:comment "Runs exactly one news website."@en .
+
+:Photographer rdf:type owl:Class ;
+    rdfs:subClassOf :MediaStaff ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :isAuthorOf ;
+          owl:someValuesFrom :PhotoReport ] ;
+    rdfs:label "Photographer"@en ;
+    rdfs:comment "Author of at least one photo report. The reasoner therefore infers that every photographer is an Author."@en .
+
+:Expert rdf:type owl:Class ;
+    rdfs:subClassOf :Person ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :mentionedIn ;
+          owl:someValuesFrom :Publication ] ;
+    rdfs:label "Expert"@en ;
+    rdfs:comment "A specialist quoted or interviewed in at least one publication. The reasoner therefore infers that every expert is a Newsmaker."@en .
+
+:PublicFigure rdf:type owl:Class ;
+    rdfs:subClassOf :Person ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :mentionedIn ;
+          owl:someValuesFrom :Publication ] ;
+    rdfs:label "Public figure"@en ;
+    rdfs:comment "A well-known person the website writes about. The reasoner therefore infers that every public figure is a Newsmaker."@en .
+
+:Politician rdf:type owl:Class ;
+    rdfs:subClassOf :PublicFigure ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :worksFor ;
+          owl:someValuesFrom :GovernmentBody ] ;
+    rdfs:label "Politician"@en .
+
+:Athlete rdf:type owl:Class ;
+    rdfs:subClassOf :PublicFigure ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :worksFor ;
+          owl:someValuesFrom :SportsClub ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :participatesIn ;
+          owl:allValuesFrom :SportsEvent ] ;
+    rdfs:label "Athlete"@en ;
+    rdfs:comment "Plays for a sports club and takes part in sports events only."@en .
+
+:Businessperson rdf:type owl:Class ;
+    rdfs:subClassOf :PublicFigure ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :worksFor ;
+          owl:someValuesFrom :Company ] ;
+    rdfs:label "Businessperson"@en .
+
+:Reader rdf:type owl:Class ;
+    rdfs:subClassOf :Person ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :wroteComment ;
+          owl:someValuesFrom :Comment ] ;
+    rdfs:label "Reader"@en ;
+    rdfs:comment "A registered reader who has written at least one comment."@en .
+
+:Author rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    owl:equivalentClass [ rdf:type owl:Class ;
+                          owl:intersectionOf ( :Person
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty :isAuthorOf ;
+                                                 owl:someValuesFrom :Publication ] ) ] ;
+    rdfs:label "Author"@en ;
+    rdfs:comment "Defined class: a person who has written at least one publication."@en .
+
+:Newsmaker rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    owl:equivalentClass [ rdf:type owl:Class ;
+                          owl:intersectionOf ( :Person
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty :mentionedIn ;
+                                                 owl:someValuesFrom :Publication ] ) ] ;
+    rdfs:label "Newsmaker"@en ;
+    rdfs:comment "Defined class: a person who is mentioned in at least one publication."@en .
+
+### ---------- Organisations ----------
+
+:Organisation rdf:type owl:Class ;
+    rdfs:subClassOf
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :basedIn ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :Location ] ;
+    rdfs:label "Organisation"@en ;
+    rdfs:comment "Every organisation has exactly one head office location."@en .
+
+:MediaOutlet rdf:type owl:Class ;
+    rdfs:subClassOf :Organisation ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :url ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:anyURI ] ;
+    rdfs:label "Media outlet"@en ;
+    rdfs:comment "Every media outlet has exactly one web address."@en .
+
+:NewsWebsite rdf:type owl:Class ;
+    rdfs:subClassOf :MediaOutlet ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :publishes ;
+          owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :Publication ] ;
+    rdfs:label "News website"@en .
+
+:NewsAgency rdf:type owl:Class ;
+    rdfs:subClassOf :MediaOutlet ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :isSourceOf ;
+          owl:someValuesFrom :Publication ] ;
+    rdfs:label "News agency"@en .
+
+:Company rdf:type owl:Class ;
+    rdfs:subClassOf :Organisation ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :foundedYear ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:integer ] ;
+    rdfs:label "Company"@en .
+
+:GovernmentBody rdf:type owl:Class ;
+    rdfs:subClassOf :Organisation ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :employs ;
+          owl:someValuesFrom :Politician ] ;
+    rdfs:label "Government body"@en .
+
+:SportsClub rdf:type owl:Class ;
+    rdfs:subClassOf :Organisation ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :employs ;
+          owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :Athlete ] ;
+    rdfs:label "Sports club"@en .
+
+:University rdf:type owl:Class ;
+    rdfs:subClassOf :Organisation ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :employs ;
+          owl:someValuesFrom :Expert ] ;
+    rdfs:label "University"@en ;
+    rdfs:comment "A university employs at least one expert the website can quote."@en .
+
+:Charity rdf:type owl:Class ;
+    rdfs:subClassOf :Organisation ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :basedIn ;
+          owl:someValuesFrom :City ] ;
+    rdfs:label "Charity"@en ;
+    rdfs:comment "A local charity, based in a city."@en .
+
+### ---------- Sections and tags ----------
+
+:Category rdf:type owl:Class ;
+    rdfs:subClassOf
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :isCategoryOf ;
+          owl:allValuesFrom :Publication ] ;
+    rdfs:label "Section"@en ;
+    rdfs:comment "A section of the website: Politics, Business, Sport, etc. The actual sections are individuals. A section can only contain publications."@en .
+
+:Tag rdf:type owl:Class ;
+    rdfs:subClassOf
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :isTagOf ;
+          owl:someValuesFrom :Publication ] ;
+    rdfs:label "Tag"@en ;
+    rdfs:comment "A tag is used by at least one publication."@en .
+
+### ---------- Places ----------
+
+:Location rdf:type owl:Class ;
+    rdfs:subClassOf
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :locatedIn ;
+          owl:allValuesFrom [ rdf:type owl:Class ;
+                              owl:unionOf ( :Region :Country ) ] ] ;
+    rdfs:label "Location"@en ;
+    rdfs:comment "A place can only be located inside a region or a country."@en .
+
+:Country rdf:type owl:Class ;
+    rdfs:subClassOf :Location ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasCapital ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :City ] ;
+    rdfs:label "Country"@en ;
+    rdfs:comment "Every country has exactly one capital city."@en .
+
+:Region rdf:type owl:Class ;
+    rdfs:subClassOf :Location ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :locatedIn ;
+          owl:someValuesFrom :Country ] ;
+    rdfs:label "Region"@en .
+
+:City rdf:type owl:Class ;
+    rdfs:subClassOf :Location ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :locatedIn ;
+          owl:someValuesFrom :Country ] ;
+    rdfs:label "City"@en .
+
+### ---------- Events ----------
+
+:Event rdf:type owl:Class ;
+    rdfs:subClassOf
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :tookPlaceIn ;
+          owl:someValuesFrom :Location ] ;
+    rdfs:label "Event"@en ;
+    rdfs:comment "Something the news reports on. Every event takes place somewhere."@en .
+
+:PoliticalEvent rdf:type owl:Class ;
+    rdfs:subClassOf :Event ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasParticipant ;
+          owl:someValuesFrom :Politician ] ;
+    rdfs:label "Political event"@en .
+
+:SportsEvent rdf:type owl:Class ;
+    rdfs:subClassOf :Event ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasParticipant ;
+          owl:someValuesFrom :Athlete ] ;
+    rdfs:label "Sports event"@en .
+
+:CulturalEvent rdf:type owl:Class ;
+    rdfs:subClassOf :Event ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :tookPlaceIn ;
+          owl:someValuesFrom :City ] ;
+    rdfs:label "Cultural event"@en .
+
+:BusinessEvent rdf:type owl:Class ;
+    rdfs:subClassOf :Event ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasParticipant ;
+          owl:someValuesFrom :Businessperson ] ;
+    rdfs:label "Business event"@en .
+
+:Incident rdf:type owl:Class ;
+    rdfs:subClassOf :Event ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :coveredIn ;
+          owl:someValuesFrom :NewsArticle ] ;
+    rdfs:label "Incident"@en .
+
+:ScientificEvent rdf:type owl:Class ;
+    rdfs:subClassOf :Event ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasParticipant ;
+          owl:someValuesFrom :Expert ] ;
+    rdfs:label "Scientific event"@en ;
+    rdfs:comment "A research announcement, study or science fair with at least one expert taking part."@en .
+
+### ---------- Comments ----------
+
+:Comment rdf:type owl:Class ;
+    rdfs:subClassOf
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :commentOn ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :Publication ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :writtenBy ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :Person ] ;
+    rdfs:label "Reader comment"@en ;
+    rdfs:comment "A comment belongs to exactly one publication and has exactly one author."@en .
+
+### ---------- Media files ----------
+
+:MediaFile rdf:type owl:Class ;
+    rdfs:subClassOf
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :url ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:anyURI ] ;
+    rdfs:label "Media file"@en ;
+    rdfs:comment "Every media file has exactly one web address."@en .
+
+:Photo rdf:type owl:Class ;
+    rdfs:subClassOf :MediaFile ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :durationSeconds ;
+          owl:maxQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:integer ] ;
+    rdfs:label "Photo"@en ;
+    rdfs:comment "A photo has no duration (max 0)."@en .
+
+:Video rdf:type owl:Class ;
+    rdfs:subClassOf :MediaFile ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :durationSeconds ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:integer ] ;
+    rdfs:label "Video"@en .
+
+:Audio rdf:type owl:Class ;
+    rdfs:subClassOf :MediaFile ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :durationSeconds ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:integer ] ;
+    rdfs:label "Audio"@en .
+
+#################################################################
+#    General class axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Publication :Person :Organisation :Category :Tag :Location :Event :Comment :MediaFile )
+] .
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :NewsArticle :Interview :Analysis :OpinionColumn :Multimedia )
+] .
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :PhotoReport :VideoReport :Podcast )
+] .
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Photo :Video :Audio )
+] .
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Country :Region :City )
+] .
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :PoliticalEvent :SportsEvent :CulturalEvent :BusinessEvent :ScientificEvent )
+] .

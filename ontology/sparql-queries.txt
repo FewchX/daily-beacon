@@ -1,0 +1,85 @@
+# SPARQL queries for news-ontology.owl
+# How to run: Protégé -> Window -> Tabs -> SPARQL Query -> paste ONE query -> Execute.
+# The queries work on the asserted data, so the reasoner does not need to be running.
+
+
+# ------------------------------------------------------------------
+# Query 1. All publications: headline, author, section and date (newest first)
+# ------------------------------------------------------------------
+PREFIX :     <http://www.semanticweb.org/student/ontologies/2026/9/news-ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?headline ?author ?section ?date
+WHERE {
+  ?pub :title           ?headline ;
+       :hasAuthor       ?a ;
+       :hasCategory     ?c ;
+       :publicationDate ?date .
+  ?a   :fullName        ?author .
+  ?c   rdfs:label       ?section .
+}
+ORDER BY DESC(?date)
+
+
+# ------------------------------------------------------------------
+# Query 2. Number of publications in each section (GROUP BY + COUNT)
+# ------------------------------------------------------------------
+PREFIX :     <http://www.semanticweb.org/student/ontologies/2026/9/news-ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?section (COUNT(?pub) AS ?publications)
+WHERE {
+  ?pub :hasCategory ?c .
+  ?c   rdfs:label   ?section .
+}
+GROUP BY ?section
+ORDER BY DESC(?publications) ?section
+
+
+# ------------------------------------------------------------------
+# Query 3. Popular publications: 10,000 views or more (FILTER)
+# ------------------------------------------------------------------
+PREFIX : <http://www.semanticweb.org/student/ontologies/2026/9/news-ontology#>
+
+SELECT ?headline ?views
+WHERE {
+  ?pub :title      ?headline ;
+       :viewsCount ?views .
+  FILTER (?views >= 10000)
+}
+ORDER BY DESC(?views)
+
+
+# ------------------------------------------------------------------
+# Query 4. News about events in Greater Manchester
+#          (property path: locatedIn* follows the transitive chain of places)
+# ------------------------------------------------------------------
+PREFIX :     <http://www.semanticweb.org/student/ontologies/2026/9/news-ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?headline ?event ?place
+WHERE {
+  ?pub :title      ?headline ;
+       :aboutEvent ?e .
+  ?e   rdfs:label  ?event ;
+       :tookPlaceIn ?p .
+  ?p   rdfs:label  ?place ;
+       :locatedIn* :Greater_Manchester .
+}
+ORDER BY ?event ?headline
+
+
+# ------------------------------------------------------------------
+# Query 5. Newsmakers: people mentioned or interviewed, and in how many publications (UNION)
+# ------------------------------------------------------------------
+PREFIX : <http://www.semanticweb.org/student/ontologies/2026/9/news-ontology#>
+
+SELECT ?person (COUNT(DISTINCT ?pub) AS ?publications)
+WHERE {
+  { ?pub :mentions ?p . }
+  UNION
+  { ?pub :hasInterviewee ?p . }
+  ?p :fullName ?person .
+}
+GROUP BY ?person
+ORDER BY DESC(?publications) ?person

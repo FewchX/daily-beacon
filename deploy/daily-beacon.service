@@ -1,0 +1,24 @@
+[Unit]
+Description=The Daily Beacon: news website on an OWL ontology (FastAPI)
+After=network-online.target
+
+[Service]
+Type=simple
+User=beacon
+Group=beacon
+WorkingDirectory=/opt/daily-beacon/backend
+ExecStart=/opt/daily-beacon/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8095
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=5
+MemoryMax=1G
+
+# The app only writes its caches (backend/data); everything else is read-only for it.
+ProtectSystem=strict
+ReadWritePaths=/opt/daily-beacon/backend/data
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,2973 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.semanticweb.org/student/ontologies/2026/9/news-ontology"
+         xmlns="http://www.semanticweb.org/student/ontologies/2026/9/news-ontology#">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/student/ontologies/2026/9/news-ontology">
+  <rdfs:label xml:lang="en">News Website Ontology</rdfs:label>
+  <rdfs:comment xml:lang="en">A teaching ontology of a British news website: publications, sections, tags, authors, people in the news, organisations, events, places, reader comments and media files. All people, organisations and news stories are fictional.</rdfs:comment>
+</owl:Ontology>
+
+<owl:ObjectProperty rdf:about="#hasAuthor">
+  <owl:inverseOf rdf:resource="#isAuthorOf"/>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#Person"/>
+  <rdfs:label xml:lang="en">has author</rdfs:label>
+  <rdfs:comment xml:lang="en">Links a publication to the person who wrote it.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isAuthorOf">
+  <rdfs:domain rdf:resource="#Person"/>
+  <rdfs:range rdf:resource="#Publication"/>
+  <rdfs:label xml:lang="en">is author of</rdfs:label>
+  <rdfs:comment xml:lang="en">Inverse of hasAuthor. It is not asserted by hand: the reasoner infers it.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasTag">
+  <owl:inverseOf rdf:resource="#isTagOf"/>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">has tag</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isTagOf">
+  <rdfs:domain rdf:resource="#Tag"/>
+  <rdfs:range rdf:resource="#Publication"/>
+  <rdfs:label xml:lang="en">is tag of</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#employs">
+  <rdfs:domain rdf:resource="#Organisation"/>
+  <rdfs:range rdf:resource="#Person"/>
+  <rdfs:label xml:lang="en">employs</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#editedBy">
+  <owl:inverseOf rdf:resource="#edits"/>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#Editor"/>
+  <rdfs:label xml:lang="en">edited by</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasCategory">
+  <owl:inverseOf rdf:resource="#isCategoryOf"/>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#Category"/>
+  <rdfs:label xml:lang="en">has section</rdfs:label>
+  <rdfs:comment xml:lang="en">Links a publication to the section of the website it belongs to (Politics, Sport, etc.).</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#mentions">
+  <owl:inverseOf rdf:resource="#mentionedIn"/>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Person"/>
+        <rdf:Description rdf:about="#Organisation"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:range>
+  <rdfs:label xml:lang="en">mentions</rdfs:label>
+  <rdfs:comment xml:lang="en">Links a publication to a person or an organisation it talks about.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#aboutEvent">
+  <owl:inverseOf rdf:resource="#coveredIn"/>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#Event"/>
+  <rdfs:label xml:lang="en">about event</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#publishedOn">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <owl:inverseOf rdf:resource="#publishes"/>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#NewsWebsite"/>
+  <rdfs:label xml:lang="en">published on</rdfs:label>
+  <rdfs:comment xml:lang="en">Functional property: a publication is published on one news website only.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasSource">
+  <owl:inverseOf rdf:resource="#isSourceOf"/>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#NewsAgency"/>
+  <rdfs:label xml:lang="en">has source</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#coveredIn">
+  <rdfs:domain rdf:resource="#Event"/>
+  <rdfs:range rdf:resource="#Publication"/>
+  <rdfs:label xml:lang="en">covered in</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#basedIn">
+  <rdfs:domain rdf:resource="#Organisation"/>
+  <rdfs:range rdf:resource="#Location"/>
+  <rdfs:label xml:lang="en">based in</rdfs:label>
+  <rdfs:comment xml:lang="en">Links an organisation to the place where its head office is.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasMedia">
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#MediaFile"/>
+  <rdfs:label xml:lang="en">has media</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#relatedTo">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#Publication"/>
+  <rdfs:label xml:lang="en">related to</rdfs:label>
+  <rdfs:comment xml:lang="en">Symmetric property ("Read more"): if A is related to B, then B is related to A.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#locatedIn">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#Location"/>
+  <rdfs:range rdf:resource="#Location"/>
+  <rdfs:label xml:lang="en">located in</rdfs:label>
+  <rdfs:comment xml:lang="en">Transitive property: Manchester is in Greater Manchester and Greater Manchester is in the United Kingdom, so Manchester is in the United Kingdom.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasInterviewee">
+  <rdfs:subPropertyOf rdf:resource="#mentions"/>
+  <rdfs:domain rdf:resource="#Interview"/>
+  <rdfs:range rdf:resource="#Person"/>
+  <rdfs:label xml:lang="en">has interviewee</rdfs:label>
+  <rdfs:comment xml:lang="en">Links an interview to the person being interviewed. It is a sub-property of mentions, so an interviewee is automatically treated as mentioned.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#commentOn">
+  <rdfs:domain rdf:resource="#Comment"/>
+  <rdfs:range rdf:resource="#Publication"/>
+  <rdfs:label xml:lang="en">comment on</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#tookPlaceIn">
+  <rdfs:domain rdf:resource="#Event"/>
+  <rdfs:range rdf:resource="#Location"/>
+  <rdfs:label xml:lang="en">took place in</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isSourceOf">
+  <rdfs:domain rdf:resource="#NewsAgency"/>
+  <rdfs:range rdf:resource="#Publication"/>
+  <rdfs:label xml:lang="en">is source of</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#worksFor">
+  <owl:inverseOf rdf:resource="#employs"/>
+  <rdfs:domain rdf:resource="#Person"/>
+  <rdfs:range rdf:resource="#Organisation"/>
+  <rdfs:label xml:lang="en">works for</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#participatesIn">
+  <owl:inverseOf rdf:resource="#hasParticipant"/>
+  <rdfs:domain rdf:resource="#Person"/>
+  <rdfs:range rdf:resource="#Event"/>
+  <rdfs:label xml:lang="en">participates in</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#mentionedIn">
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Person"/>
+        <rdf:Description rdf:about="#Organisation"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="#Publication"/>
+  <rdfs:label xml:lang="en">mentioned in</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasParticipant">
+  <rdfs:domain rdf:resource="#Event"/>
+  <rdfs:range rdf:resource="#Person"/>
+  <rdfs:label xml:lang="en">has participant</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#writtenBy">
+  <owl:inverseOf rdf:resource="#wroteComment"/>
+  <rdfs:domain rdf:resource="#Comment"/>
+  <rdfs:range rdf:resource="#Person"/>
+  <rdfs:label xml:lang="en">written by</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasCapital">
+  <rdfs:domain rdf:resource="#Country"/>
+  <rdfs:range rdf:resource="#City"/>
+  <rdfs:label xml:lang="en">has capital</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#publishes">
+  <rdfs:domain rdf:resource="#NewsWebsite"/>
+  <rdfs:range rdf:resource="#Publication"/>
+  <rdfs:label xml:lang="en">publishes</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#wroteComment">
+  <rdfs:domain rdf:resource="#Person"/>
+  <rdfs:range rdf:resource="#Comment"/>
+  <rdfs:label xml:lang="en">wrote comment</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#edits">
+  <rdfs:domain rdf:resource="#Editor"/>
+  <rdfs:range rdf:resource="#Publication"/>
+  <rdfs:label xml:lang="en">edits</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isCategoryOf">
+  <rdfs:domain rdf:resource="#Category"/>
+  <rdfs:range rdf:resource="#Publication"/>
+  <rdfs:label xml:lang="en">is section of</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasComment">
+  <owl:inverseOf rdf:resource="#commentOn"/>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#Comment"/>
+  <rdfs:label xml:lang="en">has comment</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#durationSeconds">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#MediaFile"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">duration (seconds)</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#foundedYear">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Organisation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">year founded</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#readingTimeMinutes">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">reading time (minutes)</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#summary">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">summary</rdfs:label>
+  <rdfs:comment xml:lang="en">A one- or two-sentence standfirst shown under the headline.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#publicationDate">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  <rdfs:label xml:lang="en">publication date</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#fullName">
+  <rdfs:domain rdf:resource="#Person"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">full name</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#url">
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Publication"/>
+        <rdf:Description rdf:about="#Organisation"/>
+        <rdf:Description rdf:about="#MediaFile"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+  <rdfs:label xml:lang="en">web address</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#title">
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">headline</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#isBreaking">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  <rdfs:label xml:lang="en">is breaking</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#viewsCount">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">number of views</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#commentText">
+  <rdfs:domain rdf:resource="#Comment"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">comment text</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#body">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">body text</rdfs:label>
+  <rdfs:comment xml:lang="en">The full text of the publication (for a podcast or video: the show notes).</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Publication">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasAuthor"/>
+      <owl:someValuesFrom rdf:resource="#Person"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasCategory"/>
+      <owl:onClass rdf:resource="#Category"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#publishedOn"/>
+      <owl:someValuesFrom rdf:resource="#NewsWebsite"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#title"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasTag"/>
+      <owl:onClass rdf:resource="#Tag"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">5</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#summary"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Publication</rdfs:label>
+  <rdfs:comment xml:lang="en">Any piece of content on the news website. Every publication has an author, exactly one section, exactly one headline, exactly one summary, at most five tags, and is published on a news website.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Person">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#fullName"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Person</rdfs:label>
+  <rdfs:comment xml:lang="en">Any person: a member of staff, an expert, a public figure or a reader. Every person has exactly one full name.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Tag">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isTagOf"/>
+      <owl:someValuesFrom rdf:resource="#Publication"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Tag</rdfs:label>
+  <rdfs:comment xml:lang="en">A tag is used by at least one publication.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Expert">
+  <rdfs:subClassOf rdf:resource="#Person"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#mentionedIn"/>
+      <owl:someValuesFrom rdf:resource="#Publication"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Expert</rdfs:label>
+  <rdfs:comment xml:lang="en">A specialist quoted or interviewed in at least one publication. The reasoner therefore infers that every expert is a Newsmaker.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#NewsArticle">
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasTag"/>
+      <owl:onClass rdf:resource="#Tag"/>
+      <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#aboutEvent"/>
+      <owl:someValuesFrom rdf:resource="#Event"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">News article</rdfs:label>
+  <rdfs:comment xml:lang="en">A short report about an event. It has at least one tag.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Analysis">
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#readingTimeMinutes"/>
+      <owl:someValuesFrom>
+        <rdfs:Datatype>
+          <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+          <owl:withRestrictions>
+            <rdf:Description>
+              <rdf:first>
+                <rdf:Description>
+                  <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</xsd:minInclusive>
+                </rdf:Description>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </owl:withRestrictions>
+        </rdfs:Datatype>
+      </owl:someValuesFrom>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Analysis</rdfs:label>
+  <rdfs:comment xml:lang="en">An in-depth analytical piece that takes at least 10 minutes to read. The reasoner therefore infers that every Analysis is a LongRead.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Audio">
+  <rdfs:subClassOf rdf:resource="#MediaFile"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#durationSeconds"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Audio</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#MediaFile">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#url"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Media file</rdfs:label>
+  <rdfs:comment xml:lang="en">Every media file has exactly one web address.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Category">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isCategoryOf"/>
+      <owl:allValuesFrom rdf:resource="#Publication"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Section</rdfs:label>
+  <rdfs:comment xml:lang="en">A section of the website: Politics, Business, Sport, etc. The actual sections are individuals. A section can only contain publications.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#City">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#locatedIn"/>
+      <owl:someValuesFrom rdf:resource="#Country"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">City</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#VideoReport">
+  <rdfs:subClassOf rdf:resource="#Multimedia"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasMedia"/>
+      <owl:someValuesFrom rdf:resource="#Video"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasMedia"/>
+      <owl:allValuesFrom rdf:resource="#Video"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Video report</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#PhotoReport">
+  <rdfs:subClassOf rdf:resource="#Multimedia"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasMedia"/>
+      <owl:someValuesFrom rdf:resource="#Photo"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasMedia"/>
+      <owl:allValuesFrom rdf:resource="#Photo"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Photo report</rdfs:label>
+  <rdfs:comment xml:lang="en">An "In pictures" story: it contains at least one photo (some) and nothing but photos (only).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Podcast">
+  <rdfs:subClassOf rdf:resource="#Multimedia"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasMedia"/>
+      <owl:someValuesFrom rdf:resource="#Audio"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasMedia"/>
+      <owl:allValuesFrom rdf:resource="#Audio"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Podcast</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Journalist">
+  <rdfs:subClassOf rdf:resource="#MediaStaff"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isAuthorOf"/>
+      <owl:someValuesFrom rdf:resource="#Publication"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Journalist</rdfs:label>
+  <rdfs:comment xml:lang="en">A member of staff who writes publications. The reasoner infers that every journalist is an Author.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#MediaStaff">
+  <rdfs:subClassOf rdf:resource="#Person"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#worksFor"/>
+      <owl:someValuesFrom rdf:resource="#MediaOutlet"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Media staff</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#ScientificEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasParticipant"/>
+      <owl:someValuesFrom rdf:resource="#Expert"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Scientific event</rdfs:label>
+  <rdfs:comment xml:lang="en">A research announcement, study or science fair with at least one expert taking part.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Interview">
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasInterviewee"/>
+      <owl:someValuesFrom rdf:resource="#Person"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Interview</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Photo">
+  <rdfs:subClassOf rdf:resource="#MediaFile"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#durationSeconds"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Photo</rdfs:label>
+  <rdfs:comment xml:lang="en">A photo has no duration (max 0).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Multimedia">
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasMedia"/>
+      <owl:someValuesFrom rdf:resource="#MediaFile"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Multimedia</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Country">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasCapital"/>
+      <owl:onClass rdf:resource="#City"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Country</rdfs:label>
+  <rdfs:comment xml:lang="en">Every country has exactly one capital city.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Location">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#locatedIn"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:unionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#Region"/>
+            <rdf:Description rdf:about="#Country"/>
+          </owl:unionOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Location</rdfs:label>
+  <rdfs:comment xml:lang="en">A place can only be located inside a region or a country.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#SportsEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasParticipant"/>
+      <owl:someValuesFrom rdf:resource="#Athlete"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Sports event</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Reader">
+  <rdfs:subClassOf rdf:resource="#Person"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#wroteComment"/>
+      <owl:someValuesFrom rdf:resource="#Comment"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Reader</rdfs:label>
+  <rdfs:comment xml:lang="en">A registered reader who has written at least one comment.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#PoliticalEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasParticipant"/>
+      <owl:someValuesFrom rdf:resource="#Politician"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Political event</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#NewsAgency">
+  <rdfs:subClassOf rdf:resource="#MediaOutlet"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isSourceOf"/>
+      <owl:someValuesFrom rdf:resource="#Publication"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">News agency</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Comment">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#commentOn"/>
+      <owl:onClass rdf:resource="#Publication"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#writtenBy"/>
+      <owl:onClass rdf:resource="#Person"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Reader comment</rdfs:label>
+  <rdfs:comment xml:lang="en">A comment belongs to exactly one publication and has exactly one author.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#GovernmentBody">
+  <rdfs:subClassOf rdf:resource="#Organisation"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#employs"/>
+      <owl:someValuesFrom rdf:resource="#Politician"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Government body</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#OpinionColumn">
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasAuthor"/>
+      <owl:someValuesFrom>
+        <owl:Class>
+          <owl:unionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#MediaStaff"/>
+            <rdf:Description rdf:about="#Expert"/>
+          </owl:unionOf>
+        </owl:Class>
+      </owl:someValuesFrom>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasAuthor"/>
+      <owl:onClass rdf:resource="#Person"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Opinion column</rdfs:label>
+  <rdfs:comment xml:lang="en">An opinion piece with exactly one author: either a member of staff or a guest expert.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Athlete">
+  <rdfs:subClassOf rdf:resource="#PublicFigure"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#worksFor"/>
+      <owl:someValuesFrom rdf:resource="#SportsClub"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#participatesIn"/>
+      <owl:allValuesFrom rdf:resource="#SportsEvent"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Athlete</rdfs:label>
+  <rdfs:comment xml:lang="en">Plays for a sports club and takes part in sports events only.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Incident">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#coveredIn"/>
+      <owl:someValuesFrom rdf:resource="#NewsArticle"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Incident</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Event">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#tookPlaceIn"/>
+      <owl:someValuesFrom rdf:resource="#Location"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Event</rdfs:label>
+  <rdfs:comment xml:lang="en">Something the news reports on. Every event takes place somewhere.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#SportsClub">
+  <rdfs:subClassOf rdf:resource="#Organisation"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#employs"/>
+      <owl:onClass rdf:resource="#Athlete"/>
+      <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Sports club</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Organisation">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#basedIn"/>
+      <owl:onClass rdf:resource="#Location"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Organisation</rdfs:label>
+  <rdfs:comment xml:lang="en">Every organisation has exactly one head office location.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#BusinessEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasParticipant"/>
+      <owl:someValuesFrom rdf:resource="#Businessperson"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Business event</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#CulturalEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#tookPlaceIn"/>
+      <owl:someValuesFrom rdf:resource="#City"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Cultural event</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#SocietyNews">
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Publication"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCategory"/>
+          <owl:hasValue rdf:resource="#Society"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Society news</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Video">
+  <rdfs:subClassOf rdf:resource="#MediaFile"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#durationSeconds"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Video</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#SportNews">
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Publication"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCategory"/>
+          <owl:hasValue rdf:resource="#Sport"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Sport news</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#BusinessNews">
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Publication"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCategory"/>
+          <owl:hasValue rdf:resource="#Business"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Business news</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Politician">
+  <rdfs:subClassOf rdf:resource="#PublicFigure"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#worksFor"/>
+      <owl:someValuesFrom rdf:resource="#GovernmentBody"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Politician</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#ChiefEditor">
+  <rdfs:subClassOf rdf:resource="#Editor"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#worksFor"/>
+      <owl:onClass rdf:resource="#NewsWebsite"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Editor-in-chief</rdfs:label>
+  <rdfs:comment xml:lang="en">Runs exactly one news website.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#CultureNews">
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Publication"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCategory"/>
+          <owl:hasValue rdf:resource="#Culture"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Culture news</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#LongRead">
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Publication"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#readingTimeMinutes"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Long read</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined class: a publication that takes 10 minutes or more to read.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Company">
+  <rdfs:subClassOf rdf:resource="#Organisation"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#foundedYear"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Company</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Charity">
+  <rdfs:subClassOf rdf:resource="#Organisation"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#basedIn"/>
+      <owl:someValuesFrom rdf:resource="#City"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Charity</rdfs:label>
+  <rdfs:comment xml:lang="en">A local charity, based in a city.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Businessperson">
+  <rdfs:subClassOf rdf:resource="#PublicFigure"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#worksFor"/>
+      <owl:someValuesFrom rdf:resource="#Company"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Businessperson</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#NewsWebsite">
+  <rdfs:subClassOf rdf:resource="#MediaOutlet"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#publishes"/>
+      <owl:onClass rdf:resource="#Publication"/>
+      <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">News website</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Newsmaker">
+  <rdfs:subClassOf rdf:resource="#Person"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Person"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#mentionedIn"/>
+          <owl:someValuesFrom rdf:resource="#Publication"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Newsmaker</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined class: a person who is mentioned in at least one publication.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Region">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#locatedIn"/>
+      <owl:someValuesFrom rdf:resource="#Country"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Region</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Editor">
+  <rdfs:subClassOf rdf:resource="#MediaStaff"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#edits"/>
+      <owl:someValuesFrom rdf:resource="#Publication"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Editor</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#University">
+  <rdfs:subClassOf rdf:resource="#Organisation"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#employs"/>
+      <owl:someValuesFrom rdf:resource="#Expert"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">University</rdfs:label>
+  <rdfs:comment xml:lang="en">A university employs at least one expert the website can quote.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Photographer">
+  <rdfs:subClassOf rdf:resource="#MediaStaff"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isAuthorOf"/>
+      <owl:someValuesFrom rdf:resource="#PhotoReport"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Photographer</rdfs:label>
+  <rdfs:comment xml:lang="en">Author of at least one photo report. The reasoner therefore infers that every photographer is an Author.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#PublicFigure">
+  <rdfs:subClassOf rdf:resource="#Person"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#mentionedIn"/>
+      <owl:someValuesFrom rdf:resource="#Publication"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Public figure</rdfs:label>
+  <rdfs:comment xml:lang="en">A well-known person the website writes about. The reasoner therefore infers that every public figure is a Newsmaker.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Author">
+  <rdfs:subClassOf rdf:resource="#Person"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Person"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#isAuthorOf"/>
+          <owl:someValuesFrom rdf:resource="#Publication"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Author</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined class: a person who has written at least one publication.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#MediaOutlet">
+  <rdfs:subClassOf rdf:resource="#Organisation"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#url"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Media outlet</rdfs:label>
+  <rdfs:comment xml:lang="en">Every media outlet has exactly one web address.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#PopularPublication">
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Publication"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#viewsCount"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Popular publication</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined class: a publication with 10,000 views or more.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#PoliticsNews">
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Publication"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCategory"/>
+          <owl:hasValue rdf:resource="#Politics"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Politics news</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#TechNews">
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Publication"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCategory"/>
+          <owl:hasValue rdf:resource="#Technology"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Technology news</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#ScienceNews">
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Publication"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCategory"/>
+          <owl:hasValue rdf:resource="#Science"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Science news</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#BreakingNews">
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Publication"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#isBreaking"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Breaking news</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined class: any publication whose isBreaking value is true.</rdfs:comment>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#tag_AI">
+  <rdf:type rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">#AI</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_019">
+  <rdf:type rdf:resource="#NewsArticle"/>
+  <hasAuthor rdf:resource="#Emily_Clarke"/>
+  <editedBy rdf:resource="#Martin_Doyle"/>
+  <hasCategory rdf:resource="#Sport"/>
+  <hasTag rdf:resource="#tag_Football"/>
+  <mentions rdf:resource="#Kieran_Walsh"/>
+  <mentions rdf:resource="#Tom_Hargreaves"/>
+  <mentions rdf:resource="#Harbour_Town_FC"/>
+  <mentions rdf:resource="#Northbridge_Rovers"/>
+  <aboutEvent rdf:resource="#LeagueMatch_HarbourTown_Rovers"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Harbour Town hold cup winners Northbridge Rovers to 1-1 draw</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kieran Walsh's second-half equaliser earned Harbour Town a point against the County Cup holders in Liverpool.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Harbour Town came from behind to draw 1-1 with Northbridge Rovers in Liverpool, ending the cup winners' run of four straight wins.
+
+Rovers took the lead before half-time through a deflected shot, and looked comfortable until the hour mark. Then Harbour Town winger Kieran Walsh cut inside from the left and curled a shot into the top corner.
+
+Rovers captain Tom Hargreaves had a late header cleared off the line, the closest either side came to a winner.
+
+'We showed a lot of character,' Walsh said. 'Nobody gave us a chance against the cup winners.' The result leaves Harbour Town fifth in the table, two points behind Rovers.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-04T19:10:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8800</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">News: Harbour Town 1-1 Northbridge Rovers</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Emily_Clarke">
+  <rdf:type rdf:resource="#Journalist"/>
+  <worksFor rdf:resource="#DailyBeacon"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Emily Clarke</fullName>
+  <rdfs:label xml:lang="en">Emily Clarke</rdfs:label>
+  <rdfs:comment xml:lang="en">Sport and politics reporter.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Martin_Doyle">
+  <rdf:type rdf:resource="#Editor"/>
+  <worksFor rdf:resource="#DailyBeacon"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Martin Doyle</fullName>
+  <rdfs:label xml:lang="en">Martin Doyle</rdfs:label>
+  <rdfs:comment xml:lang="en">News editor.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sport">
+  <rdf:type rdf:resource="#Category"/>
+  <rdfs:label xml:lang="en">Sport</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tag_Football">
+  <rdf:type rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">#football</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Kieran_Walsh">
+  <rdf:type rdf:resource="#Athlete"/>
+  <worksFor rdf:resource="#Harbour_Town_FC"/>
+  <participatesIn rdf:resource="#LeagueMatch_HarbourTown_Rovers"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kieran Walsh</fullName>
+  <rdfs:label xml:lang="en">Kieran Walsh</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Tom_Hargreaves">
+  <rdf:type rdf:resource="#Athlete"/>
+  <worksFor rdf:resource="#Northbridge_Rovers"/>
+  <participatesIn rdf:resource="#CountyCupFinal2026"/>
+  <participatesIn rdf:resource="#LeagueMatch_HarbourTown_Rovers"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tom Hargreaves</fullName>
+  <rdfs:label xml:lang="en">Tom Hargreaves</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Harbour_Town_FC">
+  <rdf:type rdf:resource="#SportsClub"/>
+  <basedIn rdf:resource="#Liverpool"/>
+  <foundedYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1902</foundedYear>
+  <rdfs:label xml:lang="en">Harbour Town FC</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Northbridge_Rovers">
+  <rdf:type rdf:resource="#SportsClub"/>
+  <basedIn rdf:resource="#Manchester"/>
+  <foundedYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1898</foundedYear>
+  <rdfs:label xml:lang="en">Northbridge Rovers FC</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LeagueMatch_HarbourTown_Rovers">
+  <rdf:type rdf:resource="#SportsEvent"/>
+  <tookPlaceIn rdf:resource="#Liverpool"/>
+  <rdfs:label xml:lang="en">Harbour Town v Northbridge Rovers, October 2026</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DailyBeacon">
+  <rdf:type rdf:resource="#NewsWebsite"/>
+  <basedIn rdf:resource="#London"/>
+  <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://dailybeacon.example/</url>
+  <foundedYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2015</foundedYear>
+  <rdfs:label xml:lang="en">The Daily Beacon</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_016">
+  <rdf:type rdf:resource="#Analysis"/>
+  <hasAuthor rdf:resource="#Daniel_Hughes"/>
+  <hasCategory rdf:resource="#Business"/>
+  <hasTag rdf:resource="#tag_Energy"/>
+  <hasTag rdf:resource="#tag_CostOfLiving"/>
+  <mentions rdf:resource="#Nina_Patel"/>
+  <mentions rdf:resource="#Severn_Energy"/>
+  <hasSource rdf:resource="#PressLine"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Why energy bills are not falling as fast as wholesale prices</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wholesale gas prices have dropped by a quarter since the spring, but household bills have barely moved. We explain why.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wholesale gas prices have fallen by about a quarter since the spring, yet most households have seen only a small drop in their monthly energy bills. Readers have asked us why.
+
+The main reason is timing. Suppliers buy much of their energy months in advance, so today's bills still reflect the higher prices of last winter. The price cap is also reviewed only every three months.
+
+Bills also include costs that have nothing to do with wholesale prices: maintaining the network, government schemes and the cost of supporting customers in debt, which has risen sharply.
+
+Economist Dr Nina Patel says households should see a clearer fall in the new year. 'The direction is right, but people should not expect bills to return to where they were five years ago,' she said. Firms such as Bristol's Severn Energy argue that home batteries and solar panels are the best long-term protection against price spikes.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-09T07:30:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">13400</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Analysis: why energy bills are slow to fall</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Daniel_Hughes">
+  <rdf:type rdf:resource="#Journalist"/>
+  <worksFor rdf:resource="#DailyBeacon"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Daniel Hughes</fullName>
+  <rdfs:label xml:lang="en">Daniel Hughes</rdfs:label>
+  <rdfs:comment xml:lang="en">Business and energy correspondent.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Business">
+  <rdf:type rdf:resource="#Category"/>
+  <rdfs:label xml:lang="en">Business</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tag_Energy">
+  <rdf:type rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">#energy</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tag_CostOfLiving">
+  <rdf:type rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">#costofliving</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Nina_Patel">
+  <rdf:type rdf:resource="#Expert"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dr Nina Patel</fullName>
+  <rdfs:label xml:lang="en">Dr Nina Patel</rdfs:label>
+  <rdfs:comment xml:lang="en">Independent economist specialising in household finances.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Severn_Energy">
+  <rdf:type rdf:resource="#Company"/>
+  <basedIn rdf:resource="#Bristol"/>
+  <foundedYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2012</foundedYear>
+  <rdfs:label xml:lang="en">Severn Energy Ltd</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PressLine">
+  <rdf:type rdf:resource="#NewsAgency"/>
+  <basedIn rdf:resource="#London"/>
+  <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://pressline.example/</url>
+  <foundedYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2008</foundedYear>
+  <rdfs:label xml:lang="en">PressLine news agency</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Culture">
+  <rdf:type rdf:resource="#Category"/>
+  <rdfs:label xml:lang="en">Culture</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_024">
+  <rdf:type rdf:resource="#VideoReport"/>
+  <hasAuthor rdf:resource="#Oliver_Bennett"/>
+  <hasCategory rdf:resource="#Technology"/>
+  <hasTag rdf:resource="#tag_AI"/>
+  <hasTag rdf:resource="#tag_Startups"/>
+  <mentions rdf:resource="#TechNova"/>
+  <aboutEvent rdf:resource="#TechNovaLaunch2026"/>
+  <hasMedia rdf:resource="#video_002"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Watch: TechNova's new AI assistant in action</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">We asked TechNova to show us how its Ledger assistant handles a real small business's invoices and bookings.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In this video, TechNova's product team demonstrates Ledger, the AI assistant for small businesses launched in Manchester this week.
+
+We follow a Manchester bakery as it uses the assistant to send invoices, confirm a large wedding order and reply to customer emails, and ask what happens when the AI gets something wrong.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-05T16:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6400</viewsCount>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Video: TechNova's AI assistant</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Oliver_Bennett">
+  <rdf:type rdf:resource="#Journalist"/>
+  <worksFor rdf:resource="#DailyBeacon"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Oliver Bennett</fullName>
+  <rdfs:label xml:lang="en">Oliver Bennett</rdfs:label>
+  <rdfs:comment xml:lang="en">Technology and business correspondent.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Technology">
+  <rdf:type rdf:resource="#Category"/>
+  <rdfs:label xml:lang="en">Technology</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tag_Startups">
+  <rdf:type rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">#startups</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TechNova">
+  <rdf:type rdf:resource="#Company"/>
+  <basedIn rdf:resource="#Manchester"/>
+  <foundedYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2019</foundedYear>
+  <rdfs:label xml:lang="en">TechNova Ltd</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TechNovaLaunch2026">
+  <rdf:type rdf:resource="#BusinessEvent"/>
+  <tookPlaceIn rdf:resource="#Manchester"/>
+  <rdfs:label xml:lang="en">TechNova product launch 2026</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#video_002">
+  <rdf:type rdf:resource="#Video"/>
+  <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://dailybeacon.example/media/video_002.mp4</url>
+  <durationSeconds rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">145</durationSeconds>
+  <rdfs:label xml:lang="en">Video: TechNova's AI assistant demonstration</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Politics">
+  <rdf:type rdf:resource="#Category"/>
+  <rdfs:label xml:lang="en">Politics</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_007">
+  <rdf:type rdf:resource="#VideoReport"/>
+  <hasAuthor rdf:resource="#Emily_Clarke"/>
+  <hasCategory rdf:resource="#Sport"/>
+  <hasTag rdf:resource="#tag_Football"/>
+  <mentions rdf:resource="#Tom_Hargreaves"/>
+  <mentions rdf:resource="#Northbridge_Rovers"/>
+  <aboutEvent rdf:resource="#CountyCupFinal2026"/>
+  <hasMedia rdf:resource="#video_001"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <relatedTo rdf:resource="#news_001"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Watch: highlights of the County Cup final</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Three minutes of highlights from Northbridge Rovers' 2-1 win, including Tom Hargreaves's late winner.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Relive the key moments of Northbridge Rovers' County Cup final victory in Manchester: the opening goal against the run of play, the penalty that brought the Rovers level and captain Tom Hargreaves's header two minutes from the end of normal time.
+
+The video also includes the trophy presentation and the celebrations with supporters at the final whistle.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-09-29T08:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12800</viewsCount>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Video: County Cup final highlights</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CountyCupFinal2026">
+  <rdf:type rdf:resource="#SportsEvent"/>
+  <tookPlaceIn rdf:resource="#Manchester"/>
+  <rdfs:label xml:lang="en">County Cup Final 2026</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#video_001">
+  <rdf:type rdf:resource="#Video"/>
+  <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://dailybeacon.example/media/video_001.mp4</url>
+  <durationSeconds rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">180</durationSeconds>
+  <rdfs:label xml:lang="en">Video: County Cup final highlights</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_001">
+  <rdf:type rdf:resource="#NewsArticle"/>
+  <hasAuthor rdf:resource="#Emily_Clarke"/>
+  <editedBy rdf:resource="#Richard_Hale"/>
+  <hasCategory rdf:resource="#Sport"/>
+  <hasTag rdf:resource="#tag_Football"/>
+  <mentions rdf:resource="#Tom_Hargreaves"/>
+  <mentions rdf:resource="#Northbridge_Rovers"/>
+  <aboutEvent rdf:resource="#CountyCupFinal2026"/>
+  <hasMedia rdf:resource="#photo_001"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Northbridge Rovers win County Cup final 2-1</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A late header from captain Tom Hargreaves gave Northbridge Rovers their first County Cup in 23 years in front of a sell-out Manchester crowd.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Northbridge Rovers are County Cup winners for the first time since 2003 after a 2-1 victory in a tense final in Manchester on Monday evening.
+
+The Rovers fell behind early in the second half but equalised from the penalty spot on 64 minutes. With extra time looming, captain Tom Hargreaves rose highest at the far post to head in a corner in the 88th minute.
+
+'This club has waited a long time for a night like this,' Hargreaves said after lifting the trophy. 'The fans never stopped singing, and I think that carried us over the line.'
+
+The club, founded in 1898, will parade the cup through the city at the weekend.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-09-28T21:45:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15400</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isBreaking>
+  <rdfs:label xml:lang="en">News: Northbridge Rovers win the County Cup</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_033">
+  <rdf:type rdf:resource="#NewsArticle"/>
+  <hasAuthor rdf:resource="#Lucy_Moore"/>
+  <hasCategory rdf:resource="#Science"/>
+  <hasTag rdf:resource="#tag_Education"/>
+  <hasTag rdf:resource="#tag_Research"/>
+  <mentions rdf:resource="#Helen_Carter"/>
+  <mentions rdf:resource="#Avon_University"/>
+  <aboutEvent rdf:resource="#NorthernScienceFair2026"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Northern Science Fair draws 20,000 pupils to Leeds</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Schoolchildren from across the North built robots, tested water samples and quizzed scientists at this year's fair.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">More than 20,000 pupils from over 300 schools visited the Northern Science Fair in Leeds this week, making it the largest event in the fair's history.
+
+Children built simple robots, tested river water for pollution and watched live experiments on the main stage. Researchers from universities across the North ran workshops on topics from space to artificial intelligence.
+
+Dr Helen Carter of Avon University, who gave the opening talk, said events like the fair were vital: 'Many of these children have never met a scientist. Today they met dozens, and some of them will become scientists themselves.'
+
+The organisers hope to add a second venue next year.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-09-17T16:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3300</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">News: Northern Science Fair</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lucy_Moore">
+  <rdf:type rdf:resource="#Journalist"/>
+  <worksFor rdf:resource="#DailyBeacon"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lucy Moore</fullName>
+  <rdfs:label xml:lang="en">Lucy Moore</rdfs:label>
+  <rdfs:comment xml:lang="en">Science and culture reporter.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Science">
+  <rdf:type rdf:resource="#Category"/>
+  <rdfs:label xml:lang="en">Science</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tag_Education">
+  <rdf:type rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">#education</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tag_Research">
+  <rdf:type rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">#research</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Helen_Carter">
+  <rdf:type rdf:resource="#Expert"/>
+  <worksFor rdf:resource="#Avon_University"/>
+  <participatesIn rdf:resource="#AISummit2026"/>
+  <participatesIn rdf:resource="#NorthernScienceFair2026"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dr Helen Carter</fullName>
+  <rdfs:label xml:lang="en">Dr Helen Carter</rdfs:label>
+  <rdfs:comment xml:lang="en">AI researcher at Avon University. Nothing says directly that she is a newsmaker: this is inferred because she is the interviewee in an interview.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Avon_University">
+  <rdf:type rdf:resource="#University"/>
+  <basedIn rdf:resource="#Bristol"/>
+  <foundedYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1909</foundedYear>
+  <rdfs:label xml:lang="en">Avon University</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NorthernScienceFair2026">
+  <rdf:type rdf:resource="#ScientificEvent"/>
+  <tookPlaceIn rdf:resource="#Leeds"/>
+  <rdfs:label xml:lang="en">Northern Science Fair 2026</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_004">
+  <rdf:type rdf:resource="#PhotoReport"/>
+  <hasAuthor rdf:resource="#Grace_Holloway"/>
+  <hasCategory rdf:resource="#Culture"/>
+  <hasTag rdf:resource="#tag_CityFestival"/>
+  <aboutEvent rdf:resource="#CityFestival2026"/>
+  <hasMedia rdf:resource="#photo_002"/>
+  <hasMedia rdf:resource="#photo_003"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In pictures: the City Summer Festival</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fireworks, open-air concerts and street food: photographer Grace Holloway captures the closing night of Manchester's City Summer Festival.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">More than 80,000 people came into Manchester city centre for the final weekend of the City Summer Festival, which ends tonight with a fireworks display over the canal.
+
+Our photographer Grace Holloway spent the final day among the crowds, from the open-air concert stage to the food stalls that stayed busy all afternoon.
+
+Organisers said this year's festival had been the biggest since it began, helped by a fortnight of dry weather.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-08-30T20:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">23000</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Photo report: City Summer Festival</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Grace_Holloway">
+  <rdf:type rdf:resource="#Photographer"/>
+  <worksFor rdf:resource="#DailyBeacon"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Grace Holloway</fullName>
+  <rdfs:label xml:lang="en">Grace Holloway</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tag_CityFestival">
+  <rdf:type rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">#cityfestival</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CityFestival2026">
+  <rdf:type rdf:resource="#CulturalEvent"/>
+  <tookPlaceIn rdf:resource="#Manchester"/>
+  <rdfs:label xml:lang="en">City Summer Festival 2026</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#photo_002">
+  <rdf:type rdf:resource="#Photo"/>
+  <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://dailybeacon.example/media/photo_002.jpg</url>
+  <rdfs:label xml:lang="en">Photo: fireworks over the city</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#photo_003">
+  <rdf:type rdf:resource="#Photo"/>
+  <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://dailybeacon.example/media/photo_003.jpg</url>
+  <rdfs:label xml:lang="en">Photo: open-air concert in the city centre</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_018">
+  <rdf:type rdf:resource="#Podcast"/>
+  <hasAuthor rdf:resource="#Daniel_Hughes"/>
+  <hasCategory rdf:resource="#Business"/>
+  <hasTag rdf:resource="#tag_CostOfLiving"/>
+  <mentions rdf:resource="#Nina_Patel"/>
+  <hasMedia rdf:resource="#audio_002"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <relatedTo rdf:resource="#news_016"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Beacon Briefing: the cost of living this autumn</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Daniel Hughes and economist Dr Nina Patel discuss energy bills, food prices and what households can do before winter.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In this episode of The Beacon Briefing, business correspondent Daniel Hughes is joined by independent economist Dr Nina Patel.
+
+They talk about why energy bills are falling more slowly than wholesale prices, how food inflation is affecting families in different parts of the country, and which support schemes are still open for the winter.
+
+Episode length: 29 minutes.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-09T07:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3600</viewsCount>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Podcast: the cost of living this autumn</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#audio_002">
+  <rdf:type rdf:resource="#Audio"/>
+  <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://dailybeacon.example/media/audio_002.mp3</url>
+  <durationSeconds rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1740</durationSeconds>
+  <rdfs:label xml:lang="en">Audio: The Beacon Briefing, episode 43</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Liverpool">
+  <rdf:type rdf:resource="#City"/>
+  <locatedIn rdf:resource="#Merseyside"/>
+  <rdfs:label xml:lang="en">Liverpool</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Merseyside">
+  <rdf:type rdf:resource="#Region"/>
+  <locatedIn rdf:resource="#United_Kingdom"/>
+  <rdfs:label xml:lang="en">Merseyside</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_005">
+  <rdf:type rdf:resource="#NewsArticle"/>
+  <hasAuthor rdf:resource="#Emily_Clarke"/>
+  <hasCategory rdf:resource="#Politics"/>
+  <hasTag rdf:resource="#tag_Elections"/>
+  <mentions rdf:resource="#James_Whitmore"/>
+  <mentions rdf:resource="#CityCouncil"/>
+  <aboutEvent rdf:resource="#CouncilByElection2026"/>
+  <hasSource rdf:resource="#PressLine"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">City Council by-election called for 12 November</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Voters in the city's Riverside ward will choose a new councillor on 12 November after the sitting member stood down for health reasons.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A by-election for the City Council's Riverside ward will be held on 12 November, the council confirmed this afternoon.
+
+The seat became vacant after the sitting councillor stood down for health reasons last week. Nominations close on 16 October, and the result is expected in the early hours of 13 November.
+
+Cllr James Whitmore, who chairs the council's finance committee, said the vote would be 'a chance for residents to have their say on the budget and on housing'. Candidates are expected to be announced in the coming days.
+
+The council has a working majority of four seats, so the result will not change overall control.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-09-29T14:10:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9700</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isBreaking>
+  <rdfs:label xml:lang="en">News: council by-election called</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tag_Elections">
+  <rdf:type rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">#elections</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#James_Whitmore">
+  <rdf:type rdf:resource="#Politician"/>
+  <worksFor rdf:resource="#CityCouncil"/>
+  <participatesIn rdf:resource="#CouncilByElection2026"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">James Whitmore</fullName>
+  <rdfs:label xml:lang="en">Cllr James Whitmore</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CityCouncil">
+  <rdf:type rdf:resource="#GovernmentBody"/>
+  <basedIn rdf:resource="#Manchester"/>
+  <rdfs:label xml:lang="en">City Council</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CouncilByElection2026">
+  <rdf:type rdf:resource="#PoliticalEvent"/>
+  <tookPlaceIn rdf:resource="#Manchester"/>
+  <rdfs:label xml:lang="en">City Council by-election 2026</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_017">
+  <rdf:type rdf:resource="#Interview"/>
+  <hasAuthor rdf:resource="#Daniel_Hughes"/>
+  <hasInterviewee rdf:resource="#Mark_Ellison"/>
+  <hasCategory rdf:resource="#Business"/>
+  <hasTag rdf:resource="#tag_Energy"/>
+  <mentions rdf:resource="#Severn_Energy"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mark Ellison: 'Bristol can lead Britain's battery industry'</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The day after announcing 400 new jobs, Severn Energy's chief executive talks about skills, supply chains and why he chose Bristol.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mark Ellison started Severn Energy in a garage in 2012 with two colleagues and a loan from his parents. This week he announced a £90m factory.
+
+Why Bristol? 'Because the people are here,' he said. 'We have two universities, a port and a lot of engineers who used to work in aerospace. That is exactly the mix you need.'
+
+Ellison admits that the biggest risk is the supply of raw materials, most of which come from outside Europe. Severn Energy is working with researchers to design batteries that use less lithium.
+
+He is also frank about skills: 'We could hire 400 people tomorrow if they had the right training. That is why we are paying for apprenticeships ourselves.'</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-01T09:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3800</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Interview: Mark Ellison of Severn Energy</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Mark_Ellison">
+  <rdf:type rdf:resource="#Businessperson"/>
+  <worksFor rdf:resource="#Severn_Energy"/>
+  <participatesIn rdf:resource="#GreenEnergyExpo2026"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mark Ellison</fullName>
+  <rdfs:label xml:lang="en">Mark Ellison</rdfs:label>
+  <rdfs:comment xml:lang="en">Chief executive of Severn Energy.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_002">
+  <rdf:type rdf:resource="#Interview"/>
+  <hasAuthor rdf:resource="#Oliver_Bennett"/>
+  <hasInterviewee rdf:resource="#Helen_Carter"/>
+  <hasCategory rdf:resource="#Technology"/>
+  <hasTag rdf:resource="#tag_AI"/>
+  <mentions rdf:resource="#TechNova"/>
+  <mentions rdf:resource="#Priya_Shah"/>
+  <aboutEvent rdf:resource="#AISummit2026"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Expert interview: how AI will change the UK job market</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dr Helen Carter of Avon University says AI will reshape far more jobs than it replaces, and that retraining needs to start now.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Speaking after the AI in Business Summit in London, Dr Helen Carter, an AI researcher at Avon University, told the Beacon that the biggest change will be inside existing jobs rather than in mass redundancies.
+
+'Most roles will not disappear, but most roles will change,' she said. 'Accountants, nurses and lawyers will all spend less time on paperwork. The risk is that people are not given the training to use the new tools well.'
+
+Carter pointed to Manchester firm TechNova, whose chief executive Priya Shah presented at the summit, as an example of a company building tools for small businesses rather than replacing staff.
+
+She called for a national retraining fund paid for jointly by employers and government, and warned that regions outside London could fall behind without it.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-09-27T10:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8200</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Interview: AI and the UK job market</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Priya_Shah">
+  <rdf:type rdf:resource="#Businessperson"/>
+  <worksFor rdf:resource="#TechNova"/>
+  <participatesIn rdf:resource="#AISummit2026"/>
+  <participatesIn rdf:resource="#TechNovaLaunch2026"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Priya Shah</fullName>
+  <rdfs:label xml:lang="en">Priya Shah</rdfs:label>
+  <rdfs:comment xml:lang="en">Chief executive of TechNova.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AISummit2026">
+  <rdf:type rdf:resource="#BusinessEvent"/>
+  <tookPlaceIn rdf:resource="#London"/>
+  <rdfs:label xml:lang="en">AI in Business Summit 2026</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_023">
+  <rdf:type rdf:resource="#NewsArticle"/>
+  <hasAuthor rdf:resource="#Oliver_Bennett"/>
+  <hasCategory rdf:resource="#Technology"/>
+  <hasTag rdf:resource="#tag_AI"/>
+  <hasTag rdf:resource="#tag_Transport"/>
+  <mentions rdf:resource="#Pennine_Rail"/>
+  <mentions rdf:resource="#Laura_Bishop"/>
+  <aboutEvent rdf:resource="#LeedsSignalFailure2026"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <relatedTo rdf:resource="#news_036"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pennine Rail to trial AI that predicts signal failures</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">After a day of disruption on the Leeds line, the operator says sensors and machine learning could spot faults before they stop trains.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pennine Rail will trial an AI system that predicts signal failures before they happen, the operator announced, a day after a fault caused hours of delays around Leeds.
+
+The system uses sensors fitted to signalling equipment to measure temperature, vibration and power use. Machine learning software then looks for patterns that have come before past failures, so engineers can be sent out early.
+
+Managing director Laura Bishop said the trial would start on the Leeds line in January. 'Yesterday was not good enough for our passengers,' she said. 'We need to fix problems before they cause delays, not after.'
+
+Similar systems have reduced signal faults by up to 30% on railways in other countries, according to the company.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-07T15:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5200</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">News: Pennine Rail AI trial</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tag_Transport">
+  <rdf:type rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">#transport</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pennine_Rail">
+  <rdf:type rdf:resource="#Company"/>
+  <basedIn rdf:resource="#Leeds"/>
+  <foundedYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2017</foundedYear>
+  <rdfs:label xml:lang="en">Pennine Rail</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Laura_Bishop">
+  <rdf:type rdf:resource="#Businessperson"/>
+  <worksFor rdf:resource="#Pennine_Rail"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Laura Bishop</fullName>
+  <rdfs:label xml:lang="en">Laura Bishop</rdfs:label>
+  <rdfs:comment xml:lang="en">Managing director of Pennine Rail.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LeedsSignalFailure2026">
+  <rdf:type rdf:resource="#Incident"/>
+  <tookPlaceIn rdf:resource="#Leeds"/>
+  <rdfs:label xml:lang="en">Signal failure on the Leeds line, October 2026</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_036">
+  <rdf:type rdf:resource="#NewsArticle"/>
+  <hasAuthor rdf:resource="#Aisha_Rahman"/>
+  <editedBy rdf:resource="#Martin_Doyle"/>
+  <hasCategory rdf:resource="#Society"/>
+  <hasTag rdf:resource="#tag_Transport"/>
+  <mentions rdf:resource="#Pennine_Rail"/>
+  <mentions rdf:resource="#Laura_Bishop"/>
+  <aboutEvent rdf:resource="#LeedsSignalFailure2026"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Signal failure causes hours of delays on Leeds rail line</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Trains between Leeds and Manchester were cancelled or delayed for most of the morning after a signalling fault near Leeds station.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Thousands of commuters faced delays of up to three hours this morning after a signal failure near Leeds station brought services on the Leeds line to a standstill.
+
+Pennine Rail cancelled more than 40 trains between 6am and 11am, and passengers were advised not to travel. Replacement buses were sent, but long queues formed outside the station.
+
+The fault was caused by a failed power supply to a set of signals. Engineers fixed it shortly before midday, but the knock-on effects lasted into the afternoon.
+
+Managing director Laura Bishop apologised to passengers and said anyone delayed by more than 15 minutes could claim compensation.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-06T08:45:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14100</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isBreaking>
+  <rdfs:label xml:lang="en">News: signal failure on the Leeds line</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_008">
+  <rdf:type rdf:resource="#Podcast"/>
+  <hasAuthor rdf:resource="#Oliver_Bennett"/>
+  <hasCategory rdf:resource="#Technology"/>
+  <hasTag rdf:resource="#tag_AI"/>
+  <mentions rdf:resource="#TechNova"/>
+  <aboutEvent rdf:resource="#AISummit2026"/>
+  <hasMedia rdf:resource="#audio_001"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Beacon Briefing: what the AI summit means for UK businesses</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Oliver Bennett unpacks the AI in Business Summit: what was announced, who was there and what it means for firms outside London.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In this episode of The Beacon Briefing, technology correspondent Oliver Bennett looks back at the AI in Business Summit in London.
+
+He explains the main announcements, why Manchester's TechNova attracted so much attention, and what small businesses should do now if they want to use AI tools without putting customer data at risk.
+
+Episode length: 26 minutes.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-02T07:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4300</viewsCount>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Podcast: The Beacon Briefing on the AI summit</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#audio_001">
+  <rdf:type rdf:resource="#Audio"/>
+  <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://dailybeacon.example/media/audio_001.mp3</url>
+  <durationSeconds rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1560</durationSeconds>
+  <rdfs:label xml:lang="en">Audio: The Beacon Briefing, episode 42</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Manchester">
+  <rdf:type rdf:resource="#City"/>
+  <locatedIn rdf:resource="#Greater_Manchester"/>
+  <rdfs:label xml:lang="en">Manchester</rdfs:label>
+  <rdfs:comment xml:lang="en">Only "Manchester is located in Greater Manchester" is asserted. The reasoner infers that Manchester is in the United Kingdom, because locatedIn is transitive.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_039">
+  <rdf:type rdf:resource="#PhotoReport"/>
+  <hasAuthor rdf:resource="#Grace_Holloway"/>
+  <hasCategory rdf:resource="#Society"/>
+  <hasTag rdf:resource="#tag_LocalNews"/>
+  <aboutEvent rdf:resource="#BirminghamWaterMain2026"/>
+  <hasMedia rdf:resource="#photo_008"/>
+  <hasMedia rdf:resource="#photo_009"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In pictures: Birmingham's flooded streets after burst main</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Water rushing over pavements and engineers at work: photos from this morning's burst main in Birmingham city centre.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Grace Holloway was in Birmingham city centre this morning as water from a burst main flowed through the streets.
+
+Her photos show the scale of the flooding and the engineers who worked through the morning to isolate the main and begin repairs.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-13T13:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8700</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Photo report: Birmingham burst main</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Society">
+  <rdf:type rdf:resource="#Category"/>
+  <rdfs:label xml:lang="en">Society</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tag_LocalNews">
+  <rdf:type rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">#localnews</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BirminghamWaterMain2026">
+  <rdf:type rdf:resource="#Incident"/>
+  <tookPlaceIn rdf:resource="#Birmingham"/>
+  <rdfs:label xml:lang="en">Burst water main in Birmingham city centre, October 2026</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#photo_008">
+  <rdf:type rdf:resource="#Photo"/>
+  <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://dailybeacon.example/media/photo_008.jpg</url>
+  <rdfs:label xml:lang="en">Photo: water flowing down a Birmingham street</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#photo_009">
+  <rdf:type rdf:resource="#Photo"/>
+  <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://dailybeacon.example/media/photo_009.jpg</url>
+  <rdfs:label xml:lang="en">Photo: engineers repairing the burst main</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#UK_Parliament">
+  <rdf:type rdf:resource="#GovernmentBody"/>
+  <basedIn rdf:resource="#London"/>
+  <rdfs:label xml:lang="en">UK Parliament</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#London">
+  <rdf:type rdf:resource="#City"/>
+  <locatedIn rdf:resource="#United_Kingdom"/>
+  <rdfs:label xml:lang="en">London</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Richard_Hale">
+  <rdf:type rdf:resource="#ChiefEditor"/>
+  <worksFor rdf:resource="#DailyBeacon"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Richard Hale</fullName>
+  <rdfs:label xml:lang="en">Richard Hale</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#photo_001">
+  <rdf:type rdf:resource="#Photo"/>
+  <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://dailybeacon.example/media/photo_001.jpg</url>
+  <rdfs:label xml:lang="en">Photo: Northbridge Rovers players lifting the cup</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_011">
+  <rdf:type rdf:resource="#NewsArticle"/>
+  <hasAuthor rdf:resource="#Emily_Clarke"/>
+  <hasCategory rdf:resource="#Politics"/>
+  <hasTag rdf:resource="#tag_Elections"/>
+  <hasTag rdf:resource="#tag_Housing"/>
+  <mentions rdf:resource="#James_Whitmore"/>
+  <mentions rdf:resource="#CityCouncil"/>
+  <aboutEvent rdf:resource="#CouncilByElection2026"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <relatedTo rdf:resource="#news_005"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">By-election candidates set out plans for city housing</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Four candidates are standing in the Riverside ward by-election, and housing has quickly become the main issue of the campaign.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Four candidates have been confirmed for the Riverside ward by-election on 12 November, and all of them have put housing at the centre of their campaigns.
+
+At a packed hustings in a community centre on Saturday, residents asked about rising rents, long waiting lists for council homes and the condition of older tower blocks. Several candidates promised to push for more social housing on former industrial land near the river.
+
+Cllr James Whitmore, speaking for the council's ruling group, said the council was already building 600 new homes and would 'keep going further'. Opposition candidates said the target was too low.
+
+Polling stations will be open from 7am to 10pm on election day.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-12T11:20:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6100</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">News: by-election candidates and housing</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tag_Housing">
+  <rdf:type rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">#housing</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_013">
+  <rdf:type rdf:resource="#OpinionColumn"/>
+  <hasAuthor rdf:resource="#Martin_Doyle"/>
+  <hasCategory rdf:resource="#Politics"/>
+  <hasTag rdf:resource="#tag_Elections"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <relatedTo rdf:resource="#news_011"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Why local by-elections deserve your vote</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Turnout in council by-elections is often below 25%. News editor Martin Doyle argues that is a mistake residents pay for later.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">When the Riverside ward goes to the polls on 12 November, history suggests that fewer than one in four eligible voters will take part. That is a shame, because few elections affect daily life as directly.
+
+Councillors decide where new homes are built, which libraries stay open and how quickly bins are collected. A single seat can tip a committee vote or change who chairs it.
+
+By-elections are also one of the few times when a small number of votes really can decide the result. In the last three in this city, the winning margin was under 200.
+
+So read the leaflets, go to a hustings if you can, and vote. The people who turn up get the council they asked for.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-11T18:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2900</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Column: why local by-elections deserve your vote</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Megan_Ross">
+  <rdf:type rdf:resource="#Athlete"/>
+  <worksFor rdf:resource="#Aire_Valley_Harriers"/>
+  <participatesIn rdf:resource="#NorthernHalfMarathon2026"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Megan Ross</fullName>
+  <rdfs:label xml:lang="en">Megan Ross</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Aire_Valley_Harriers">
+  <rdf:type rdf:resource="#SportsClub"/>
+  <basedIn rdf:resource="#Leeds"/>
+  <foundedYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1931</foundedYear>
+  <rdfs:label xml:lang="en">Aire Valley Harriers</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NorthernHalfMarathon2026">
+  <rdf:type rdf:resource="#SportsEvent"/>
+  <tookPlaceIn rdf:resource="#Leeds"/>
+  <rdfs:label xml:lang="en">Northern Half Marathon 2026</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_022">
+  <rdf:type rdf:resource="#Interview"/>
+  <hasAuthor rdf:resource="#Emily_Clarke"/>
+  <hasInterviewee rdf:resource="#Tom_Hargreaves"/>
+  <hasCategory rdf:resource="#Sport"/>
+  <hasTag rdf:resource="#tag_Football"/>
+  <mentions rdf:resource="#Northbridge_Rovers"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <relatedTo rdf:resource="#news_001"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tom Hargreaves: 'Winning the cup was a dream come true'</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Northbridge Rovers captain talks about his late winner, growing up near the ground and what comes next for the club.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tom Hargreaves grew up three streets away from Northbridge Rovers' ground. On Monday night he scored the goal that brought the County Cup back to the club for the first time in 23 years.
+
+'I have watched the replay about fifty times,' he admitted. 'When the ball hit the net I did not know where to run. I just wanted to find my family in the stand.'
+
+Hargreaves, 29, joined the Rovers' academy at the age of nine. He says the cup win belongs to the whole community: 'People have stuck with this club through some hard years. This is for them.'
+
+Next up is the league, where the Rovers sit third. 'The cup is great, but we want more,' he said.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-02T09:30:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6900</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Interview: Tom Hargreaves on the cup win</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#HarbourJazzWeekend2026">
+  <rdf:type rdf:resource="#CulturalEvent"/>
+  <tookPlaceIn rdf:resource="#Bristol"/>
+  <rdfs:label xml:lang="en">Harbourside Jazz Weekend 2026</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Bristol">
+  <rdf:type rdf:resource="#City"/>
+  <locatedIn rdf:resource="#South_West_England"/>
+  <rdfs:label xml:lang="en">Bristol</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_032">
+  <rdf:type rdf:resource="#Interview"/>
+  <hasAuthor rdf:resource="#Lucy_Moore"/>
+  <hasInterviewee rdf:resource="#Alan_Reeves"/>
+  <hasCategory rdf:resource="#Science"/>
+  <hasTag rdf:resource="#tag_Research"/>
+  <mentions rdf:resource="#Avon_University"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prof Alan Reeves on the five-minute battery</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The scientist behind this week's battery breakthrough explains how it works, what could go wrong and when it might reach our cars.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prof Alan Reeves has spent 15 years trying to make batteries charge faster. This week his team at Avon University published the results that made headlines around the country.
+
+How does it work? 'Think of a battery as a car park,' he said. 'Charging is cars driving in. Our new electrode is like adding more entrances, so everyone can get in at once without a traffic jam, and without the heat that causes damage.'
+
+Reeves is careful not to overpromise. The material is still expensive, and it has only been tested in small cells. 'If everything goes well, you might see it in cars in seven or eight years,' he said. 'In science, everything rarely goes well.'
+
+He praised the PhD students who did most of the laboratory work, and called for more stable funding for long-term research.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-08T10:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7700</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Interview: Prof Alan Reeves on the battery</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Alan_Reeves">
+  <rdf:type rdf:resource="#Expert"/>
+  <worksFor rdf:resource="#Avon_University"/>
+  <participatesIn rdf:resource="#BatteryStudy2026"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prof Alan Reeves</fullName>
+  <rdfs:label xml:lang="en">Prof Alan Reeves</rdfs:label>
+  <rdfs:comment xml:lang="en">Materials scientist who leads the Avon University battery team.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_028">
+  <rdf:type rdf:resource="#PhotoReport"/>
+  <hasAuthor rdf:resource="#Grace_Holloway"/>
+  <hasCategory rdf:resource="#Culture"/>
+  <hasTag rdf:resource="#tag_Music"/>
+  <aboutEvent rdf:resource="#HarbourJazzWeekend2026"/>
+  <hasMedia rdf:resource="#photo_006"/>
+  <hasMedia rdf:resource="#photo_007"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In pictures: the Harbourside Jazz Weekend</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bands on boats, crowds on the quays: Grace Holloway's photos from Bristol's Harbourside Jazz Weekend.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bristol's harbourside was filled with music this weekend as more than 60 bands played on stages, in pubs and even on boats moored along the quays.
+
+Grace Holloway spent the final evening on the water's edge, as the crowds stayed long after sunset for the closing performances.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-09-20T21:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9800</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Photo report: Harbourside Jazz Weekend</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tag_Music">
+  <rdf:type rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">#music</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#photo_006">
+  <rdf:type rdf:resource="#Photo"/>
+  <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://dailybeacon.example/media/photo_006.jpg</url>
+  <rdfs:label xml:lang="en">Photo: a quartet playing on the Bristol harbourside</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#photo_007">
+  <rdf:type rdf:resource="#Photo"/>
+  <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://dailybeacon.example/media/photo_007.jpg</url>
+  <rdfs:label xml:lang="en">Photo: crowds on the quayside at dusk</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_034">
+  <rdf:type rdf:resource="#Analysis"/>
+  <hasAuthor rdf:resource="#Lucy_Moore"/>
+  <hasCategory rdf:resource="#Science"/>
+  <hasTag rdf:resource="#tag_Climate"/>
+  <hasTag rdf:resource="#tag_Research"/>
+  <mentions rdf:resource="#Avon_University"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">How Britain's coastline is changing, and what it means for seaside towns</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rising seas and stronger storms are eating away at parts of the coast faster than expected. We look at the science and the choices facing coastal communities.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Parts of England's coastline are retreating by several metres a year, and new research suggests the pace will increase as sea levels rise and winter storms become stronger.
+
+A review of satellite and survey data by geographers at Avon University found that soft cliffs on the east and south coasts are among the most at risk. In some places, homes that were hundreds of metres from the edge a century ago are now only a few metres away.
+
+The choices are difficult. Sea walls can protect towns, but they are expensive and can move the problem further along the coast. In some areas, planners now talk about 'managed retreat': helping communities move inland over decades.
+
+Scientists stress that the future is not fixed. How much the sea rises depends largely on how quickly global emissions fall.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-12T08:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5600</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">13</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Analysis: Britain's changing coastline</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tag_Climate">
+  <rdf:type rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">#climate</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_029">
+  <rdf:type rdf:resource="#OpinionColumn"/>
+  <hasAuthor rdf:resource="#Lucy_Moore"/>
+  <hasCategory rdf:resource="#Culture"/>
+  <hasTag rdf:resource="#tag_Music"/>
+  <hasTag rdf:resource="#tag_Books"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Why local festivals matter more than ever</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">From book fairs to jazz weekends, local festivals bring money and life to city centres. Culture reporter Lucy Moore says councils should protect them.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In the past month I have been to a book fair in Birmingham, a jazz weekend in Bristol and a summer festival in Manchester. Each was full, each was cheap or free to attend, and each relied on a mix of volunteers, small grants and goodwill.
+
+Festivals like these are easy to cut when budgets are tight. They are not statutory services, and they do not appear on most lists of priorities. But they fill hotels, cafés and shops, and they give people a reason to come back into city centres.
+
+They also do something harder to measure: they make a place feel like it belongs to the people who live there.
+
+Councils facing difficult budgets should think twice before treating culture as a luxury.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-09-24T18:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2600</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Column: why local festivals matter</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tag_Books">
+  <rdf:type rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">#books</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ben_Taylor">
+  <rdf:type rdf:resource="#Reader"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ben Taylor</fullName>
+  <rdfs:label xml:lang="en">Ben Taylor</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Chloe_Evans">
+  <rdf:type rdf:resource="#Reader"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chloe Evans</fullName>
+  <rdfs:label xml:lang="en">Chloe Evans</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_037">
+  <rdf:type rdf:resource="#NewsArticle"/>
+  <hasAuthor rdf:resource="#Aisha_Rahman"/>
+  <hasCategory rdf:resource="#Society"/>
+  <hasTag rdf:resource="#tag_LocalNews"/>
+  <aboutEvent rdf:resource="#BirminghamWaterMain2026"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <relatedTo rdf:resource="#news_039"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burst water main closes streets in Birmingham city centre</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Several streets are closed and some shops and homes are without water after a large main burst in the early hours.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Several streets in Birmingham city centre are closed this morning after a large water main burst in the early hours, flooding roads and pavements.
+
+Water was reported running down the street at about 3am. Engineers isolated the main by 6am, but some homes and businesses in the area are still without water or have low pressure.
+
+Police have asked drivers to avoid the area, and several bus routes have been diverted. Shops on the affected streets are expected to stay closed for most of the day.
+
+The water company said repairs could take up to 24 hours and that bottled water would be handed out to affected residents.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-13T07:50:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11900</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isBreaking>
+  <rdfs:label xml:lang="en">News: burst water main in Birmingham</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Aisha_Rahman">
+  <rdf:type rdf:resource="#Journalist"/>
+  <worksFor rdf:resource="#DailyBeacon"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aisha Rahman</fullName>
+  <rdfs:label xml:lang="en">Aisha Rahman</rdfs:label>
+  <rdfs:comment xml:lang="en">Political and social affairs reporter.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_010">
+  <rdf:type rdf:resource="#Interview"/>
+  <hasAuthor rdf:resource="#Aisha_Rahman"/>
+  <hasInterviewee rdf:resource="#Edward_Fenwick"/>
+  <hasCategory rdf:resource="#Politics"/>
+  <hasTag rdf:resource="#tag_Transport"/>
+  <mentions rdf:resource="#Pennine_Rail"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <relatedTo rdf:resource="#news_009"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Edward Fenwick MP: 'Commuters in the North deserve a fair deal'</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Two days after leading a Commons debate on rail fares, Edward Fenwick explains why he thinks fares should never rise faster than wages.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Edward Fenwick has spent most of his career in Parliament talking about trains. Two days after leading a Commons debate on fare rises, he sat down with the Beacon to explain why.
+
+'For a lot of my constituents, the train is not a lifestyle choice,' he said. 'It is how they get to work, to hospital appointments, to college. When fares go up faster than wages, they are effectively getting a pay cut.'
+
+Fenwick wants rises capped at the lower of inflation or average wage growth, and a single ticket that works across all operators in the North. He accepts this would cost money, but argues it would pay for itself if more people left their cars at home.
+
+Asked about Pennine Rail's recent problems, he said reliability had to come first: 'Cheap fares are no use if the train does not turn up.'</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-08T09:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5400</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Interview: Edward Fenwick MP on rail fares</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Edward_Fenwick">
+  <rdf:type rdf:resource="#Politician"/>
+  <worksFor rdf:resource="#UK_Parliament"/>
+  <participatesIn rdf:resource="#RailFaresDebate2026"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Edward Fenwick</fullName>
+  <rdfs:label xml:lang="en">Edward Fenwick MP</rdfs:label>
+  <rdfs:comment xml:lang="en">Backbench MP for a northern constituency who campaigns on rail fares.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_009">
+  <rdf:type rdf:resource="#NewsArticle"/>
+  <hasAuthor rdf:resource="#Aisha_Rahman"/>
+  <editedBy rdf:resource="#Martin_Doyle"/>
+  <hasCategory rdf:resource="#Politics"/>
+  <hasTag rdf:resource="#tag_Transport"/>
+  <mentions rdf:resource="#Edward_Fenwick"/>
+  <mentions rdf:resource="#UK_Parliament"/>
+  <mentions rdf:resource="#Pennine_Rail"/>
+  <aboutEvent rdf:resource="#RailFaresDebate2026"/>
+  <hasSource rdf:resource="#PressLine"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <relatedTo rdf:resource="#news_012"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MPs debate cap on rail fare rises</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Backbench MPs from northern constituencies have called for annual rail fare rises to be capped at the rate of inflation.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MPs have debated a proposal to cap annual rail fare increases at the rate of inflation, in a Commons debate led by backbencher Edward Fenwick.
+
+Fenwick told the House that commuters in the North were 'paying more every year for trains that are late, cancelled or overcrowded'. He cited figures showing that a season ticket between Leeds and Manchester had risen by almost a fifth in three years.
+
+Ministers said they understood the frustration but warned that a fixed cap could leave less money for investment in the network. Rail operator Pennine Rail said it supported 'a fair and predictable fares policy'.
+
+The debate was not followed by a vote, but campaigners hope it will put pressure on the government before next year's fares are set.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-06T16:40:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7600</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">News: MPs debate rail fares</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Leeds">
+  <rdf:type rdf:resource="#City"/>
+  <locatedIn rdf:resource="#West_Yorkshire"/>
+  <rdfs:label xml:lang="en">Leeds</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_026">
+  <rdf:type rdf:resource="#OpinionColumn"/>
+  <hasAuthor rdf:resource="#Helen_Carter"/>
+  <hasCategory rdf:resource="#Technology"/>
+  <hasTag rdf:resource="#tag_AI"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Guest column: AI will not replace journalists, but it will change them</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AI researcher Dr Helen Carter argues that newsrooms should use AI for the boring work so reporters can spend more time on the stories that matter.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Every few months a new headline announces that artificial intelligence is about to replace journalists. I do not believe it, and the evidence does not support it.
+
+What AI can do well is the routine work: transcribing interviews, summarising long reports, checking figures against official data. Those tasks take up hours of a reporter's week.
+
+What it cannot do is knock on doors, earn the trust of a source or decide which story matters to a community. Those are human skills, and they will become more valuable, not less.
+
+The real danger is not that AI replaces journalists. It is that news organisations use it to cut costs instead of improving their reporting. Readers should hold them to account.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-13T18:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8900</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Guest column: AI and journalism</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hearth_Food_Bank">
+  <rdf:type rdf:resource="#Charity"/>
+  <basedIn rdf:resource="#Birmingham"/>
+  <foundedYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2011</foundedYear>
+  <rdfs:label xml:lang="en">Hearth &amp; Home Food Bank</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Birmingham">
+  <rdf:type rdf:resource="#City"/>
+  <locatedIn rdf:resource="#West_Midlands"/>
+  <rdfs:label xml:lang="en">Birmingham</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#comment_002">
+  <rdf:type rdf:resource="#Comment"/>
+  <commentOn rdf:resource="#news_002"/>
+  <writtenBy rdf:resource="#Chloe_Evans"/>
+  <commentText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Really interesting interview, looking forward to part two.</commentText>
+  <rdfs:label xml:lang="en">Chloe's comment on the AI interview</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_038">
+  <rdf:type rdf:resource="#Analysis"/>
+  <hasAuthor rdf:resource="#Aisha_Rahman"/>
+  <hasCategory rdf:resource="#Society"/>
+  <hasTag rdf:resource="#tag_CostOfLiving"/>
+  <mentions rdf:resource="#Hearth_Food_Bank"/>
+  <mentions rdf:resource="#Nina_Patel"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <relatedTo rdf:resource="#news_040"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Food bank demand up by a third: what is driving it?</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A Birmingham food bank says it is feeding a third more people than a year ago. Many of them are in work.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hearth &amp; Home Food Bank in Birmingham handed out more than 2,800 food parcels last month, a third more than in the same month last year.
+
+The biggest change is who is coming through the door. A growing share of visitors are in work, often in part-time or insecure jobs, but still cannot cover rent, energy and food at the same time.
+
+Economist Dr Nina Patel says the figures fit a wider pattern. 'Prices have stopped rising so fast, but they have not come down,' she said. 'Families on low incomes are still paying much more for essentials than they were three years ago, and many have used up their savings.'
+
+The charity, founded in 2011, says donations have also risen but not fast enough. It is asking for tinned food, toiletries and volunteers ahead of winter.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-03T08:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6800</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Analysis: food bank demand</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_040">
+  <rdf:type rdf:resource="#OpinionColumn"/>
+  <hasAuthor rdf:resource="#Richard_Hale"/>
+  <hasCategory rdf:resource="#Society"/>
+  <hasTag rdf:resource="#tag_CostOfLiving"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Editor's column: what our readers told us about the cost of living</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">More than 1,500 readers answered our survey about household finances. Editor-in-chief Richard Hale shares what we learned.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Last month we asked readers to tell us how rising prices were affecting them. More than 1,500 of you replied, and many of the answers were difficult to read.
+
+Almost half of you said you had cut back on heating last winter. One in five said you had skipped meals so that children or other family members could eat. Many of you are in full-time work.
+
+These answers will shape our coverage in the months ahead. We will keep explaining what is happening to prices and bills, and we will keep reporting on the people and organisations, such as local food banks, trying to help.
+
+Thank you to everyone who took the time to reply.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-10T18:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3900</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Column: readers on the cost of living</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_020">
+  <rdf:type rdf:resource="#NewsArticle"/>
+  <hasAuthor rdf:resource="#Emily_Clarke"/>
+  <hasCategory rdf:resource="#Sport"/>
+  <hasTag rdf:resource="#tag_Athletics"/>
+  <mentions rdf:resource="#Megan_Ross"/>
+  <mentions rdf:resource="#Aire_Valley_Harriers"/>
+  <aboutEvent rdf:resource="#NorthernHalfMarathon2026"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <relatedTo rdf:resource="#news_021"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Megan Ross wins Northern Half Marathon in course record</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Aire Valley Harriers runner finished in 1:09:42 to win the Leeds race by more than two minutes.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Megan Ross of Aire Valley Harriers won the Northern Half Marathon in Leeds this morning in a course record of 1 hour 9 minutes 42 seconds.
+
+Ross, 27, broke away from the leading group after eight miles and finished more than two minutes ahead of her nearest rival. The previous record had stood since 2019.
+
+'I felt strong on the hills and just decided to go for it,' she said. 'Running in front of a home crowd made the last mile easy.'
+
+More than 9,000 runners took part, raising an estimated £600,000 for charity. Ross now hopes to be selected for next year's European Championships.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-11T13:30:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10400</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">News: Megan Ross wins the Northern Half Marathon</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tag_Athletics">
+  <rdf:type rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">#athletics</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_021">
+  <rdf:type rdf:resource="#PhotoReport"/>
+  <hasAuthor rdf:resource="#Grace_Holloway"/>
+  <hasCategory rdf:resource="#Sport"/>
+  <hasTag rdf:resource="#tag_Athletics"/>
+  <mentions rdf:resource="#Megan_Ross"/>
+  <aboutEvent rdf:resource="#NorthernHalfMarathon2026"/>
+  <hasMedia rdf:resource="#photo_004"/>
+  <hasMedia rdf:resource="#photo_005"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In pictures: the Northern Half Marathon</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">From the crowded start line to Megan Ross's record-breaking finish: the best photos from today's race in Leeds.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">More than 9,000 runners filled the streets of Leeds for the Northern Half Marathon, cheered on by crowds along the route.
+
+Our photographer Grace Holloway followed the race from the start line to the finish, where Megan Ross of Aire Valley Harriers broke the course record.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-11T18:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7300</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Photo report: Northern Half Marathon</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#photo_004">
+  <rdf:type rdf:resource="#Photo"/>
+  <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://dailybeacon.example/media/photo_004.jpg</url>
+  <rdfs:label xml:lang="en">Photo: runners crossing the Leeds start line</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#photo_005">
+  <rdf:type rdf:resource="#Photo"/>
+  <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://dailybeacon.example/media/photo_005.jpg</url>
+  <rdfs:label xml:lang="en">Photo: Megan Ross breaking the tape</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#comment_006">
+  <rdf:type rdf:resource="#Comment"/>
+  <commentOn rdf:resource="#news_020"/>
+  <writtenBy rdf:resource="#Jack_Wilson"/>
+  <commentText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Brilliant run by Megan, the whole street was cheering.</commentText>
+  <rdfs:label xml:lang="en">Jack's comment on the half marathon</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Jack_Wilson">
+  <rdf:type rdf:resource="#Reader"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Jack Wilson</fullName>
+  <rdfs:label xml:lang="en">Jack Wilson</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_030">
+  <rdf:type rdf:resource="#Podcast"/>
+  <hasAuthor rdf:resource="#Lucy_Moore"/>
+  <hasCategory rdf:resource="#Culture"/>
+  <hasTag rdf:resource="#tag_Books"/>
+  <hasTag rdf:resource="#tag_Music"/>
+  <aboutEvent rdf:resource="#MidlandsBookFair2026"/>
+  <hasMedia rdf:resource="#audio_003"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Beacon Briefing: autumn's best festivals and new books</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lucy Moore looks back at a busy festival season and picks the new books worth reading this autumn.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In this episode of The Beacon Briefing, culture reporter Lucy Moore reviews the summer and early autumn festival season, from the Midlands Book Fair in Birmingham to the Harbourside Jazz Weekend in Bristol.
+
+She also recommends five new books for the long evenings ahead, including two debut novels set in the North of England.
+
+Episode length: 23 minutes.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-03T07:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2100</viewsCount>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Podcast: festivals and new books</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MidlandsBookFair2026">
+  <rdf:type rdf:resource="#CulturalEvent"/>
+  <tookPlaceIn rdf:resource="#Birmingham"/>
+  <rdfs:label xml:lang="en">Midlands Book Fair 2026</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#audio_003">
+  <rdf:type rdf:resource="#Audio"/>
+  <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://dailybeacon.example/media/audio_003.mp3</url>
+  <durationSeconds rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1380</durationSeconds>
+  <rdfs:label xml:lang="en">Audio: The Beacon Briefing, episode 44</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_031">
+  <rdf:type rdf:resource="#NewsArticle"/>
+  <hasAuthor rdf:resource="#Lucy_Moore"/>
+  <editedBy rdf:resource="#Martin_Doyle"/>
+  <hasCategory rdf:resource="#Science"/>
+  <hasTag rdf:resource="#tag_Research"/>
+  <hasTag rdf:resource="#tag_Energy"/>
+  <mentions rdf:resource="#Alan_Reeves"/>
+  <mentions rdf:resource="#Avon_University"/>
+  <mentions rdf:resource="#Severn_Energy"/>
+  <aboutEvent rdf:resource="#BatteryStudy2026"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <relatedTo rdf:resource="#news_032"/>
+  <relatedTo rdf:resource="#news_014"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Avon University team builds battery that charges in five minutes</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Researchers in Bristol say their new battery design could charge an electric car to 80% in five minutes without overheating.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Scientists at Avon University in Bristol have built a prototype battery that can be charged to 80% in five minutes, according to a study published today.
+
+The team, led by Prof Alan Reeves, used a new type of electrode material that lets electric charge move more quickly without causing the battery to overheat. In laboratory tests, the cells kept more than 90% of their capacity after 2,000 charging cycles.
+
+'This is still a prototype, but it shows that very fast charging does not have to damage the battery,' Reeves said. 'The next step is to make the material cheaply and at scale.'
+
+The research could be used in electric cars and home energy storage. Severn Energy, which is building a battery factory in Bristol, said it would follow the work closely.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-06T09:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16800</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">News: the five-minute battery</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BatteryStudy2026">
+  <rdf:type rdf:resource="#ScientificEvent"/>
+  <tookPlaceIn rdf:resource="#Bristol"/>
+  <rdfs:label xml:lang="en">Avon University fast-charging battery study 2026</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_014">
+  <rdf:type rdf:resource="#NewsArticle"/>
+  <hasAuthor rdf:resource="#Daniel_Hughes"/>
+  <editedBy rdf:resource="#Martin_Doyle"/>
+  <hasCategory rdf:resource="#Business"/>
+  <hasTag rdf:resource="#tag_Energy"/>
+  <mentions rdf:resource="#Mark_Ellison"/>
+  <mentions rdf:resource="#Severn_Energy"/>
+  <aboutEvent rdf:resource="#GreenEnergyExpo2026"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <relatedTo rdf:resource="#news_017"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Severn Energy to create 400 jobs at Bristol battery plant</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Bristol firm will build a £90m factory to make batteries for home solar systems, its chief executive announced at the Green Energy Expo.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Severn Energy is to build a £90m factory in Bristol to make batteries for home solar panels, creating around 400 jobs when it opens in 2028.
+
+Chief executive Mark Ellison announced the plan at the Green Energy Expo in the city, saying demand for home energy storage had 'grown faster than anyone expected'. The plant will be built on a former warehouse site near the docks.
+
+The company, founded in 2012, currently employs 250 people. Ellison said most of the new roles would be in manufacturing and engineering, and that the firm would work with local colleges to train staff.
+
+Local business groups welcomed the announcement, which follows several years of job losses in the area's traditional industries.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-09-30T10:15:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11200</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">News: Severn Energy battery plant</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_027">
+  <rdf:type rdf:resource="#NewsArticle"/>
+  <hasAuthor rdf:resource="#Lucy_Moore"/>
+  <hasCategory rdf:resource="#Culture"/>
+  <hasTag rdf:resource="#tag_Books"/>
+  <aboutEvent rdf:resource="#MidlandsBookFair2026"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Midlands Book Fair opens with record ticket sales</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">More than 35,000 tickets have been sold for this year's fair in Birmingham, which features over 200 authors.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Midlands Book Fair opened in Birmingham with record ticket sales, as organisers reported more than 35,000 visitors booked across the ten-day programme.
+
+This year's fair features over 200 authors, from debut novelists to well-known names, along with a new strand of events for teenagers and a series of talks on writing about the region's industrial history.
+
+Organisers said free tickets for schools had been especially popular, with 4,000 pupils expected to attend.
+
+The fair runs until 28 September at venues across the city centre.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-09-19T10:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4100</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">News: Midlands Book Fair opens</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_035">
+  <rdf:type rdf:resource="#VideoReport"/>
+  <hasAuthor rdf:resource="#Lucy_Moore"/>
+  <hasCategory rdf:resource="#Science"/>
+  <hasTag rdf:resource="#tag_Research"/>
+  <mentions rdf:resource="#Alan_Reeves"/>
+  <mentions rdf:resource="#Avon_University"/>
+  <aboutEvent rdf:resource="#BatteryStudy2026"/>
+  <hasMedia rdf:resource="#video_003"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <relatedTo rdf:resource="#news_031"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Watch: inside Avon University's battery lab</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prof Alan Reeves shows us the equipment his team used to build a battery that charges in five minutes.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Go behind the scenes at Avon University's battery laboratory in Bristol, where Prof Alan Reeves and his team built a prototype cell that can be charged to 80% in five minutes.
+
+The video shows how the new electrode material is made, how the cells are tested over thousands of charging cycles, and why the team keeps a fire blanket next to every bench.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-07T12:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8300</viewsCount>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Video: inside the battery lab</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#video_003">
+  <rdf:type rdf:resource="#Video"/>
+  <url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://dailybeacon.example/media/video_003.mp4</url>
+  <durationSeconds rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">210</durationSeconds>
+  <rdfs:label xml:lang="en">Video: inside the Avon University battery lab</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_025">
+  <rdf:type rdf:resource="#Analysis"/>
+  <hasAuthor rdf:resource="#Oliver_Bennett"/>
+  <hasCategory rdf:resource="#Technology"/>
+  <hasTag rdf:resource="#tag_Startups"/>
+  <mentions rdf:resource="#TechNova"/>
+  <mentions rdf:resource="#Priya_Shah"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Can the North become Britain's next tech hub?</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Investment in Manchester and Leeds tech firms has doubled in five years, but London still attracts most of the money. We look at what is holding the North back.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Five years ago, a technology start-up in Manchester or Leeds struggled to raise more than a few hundred thousand pounds without moving to London. Today the picture is changing.
+
+Investment in northern tech firms has roughly doubled since 2021, according to industry figures. Companies such as TechNova, which launched an AI assistant for small businesses this month, show that firms can grow without leaving the region.
+
+But London still attracts around two-thirds of all UK tech investment. Founders in the North point to three problems: fewer local investors, a shortage of experienced engineers and slow transport links between cities.
+
+TechNova's chief executive, Priya Shah, says the answer is to work together: 'Manchester, Leeds and Liverpool are each too small on their own. Together, we are as big as many European capitals.'</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-11T08:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4700</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Analysis: can the North become a tech hub?</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_003">
+  <rdf:type rdf:resource="#Analysis"/>
+  <hasAuthor rdf:resource="#Oliver_Bennett"/>
+  <hasCategory rdf:resource="#Business"/>
+  <hasTag rdf:resource="#tag_CouncilBudget"/>
+  <mentions rdf:resource="#James_Whitmore"/>
+  <mentions rdf:resource="#CityCouncil"/>
+  <hasSource rdf:resource="#PressLine"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <relatedTo rdf:resource="#news_005"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Council budget 2027/28: where the £1.2bn will be spent</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Social care and housing take the largest share of the City Council's £1.2bn budget, while libraries and parks face a second year of cuts.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The City Council has published draft plans for its £1.2bn budget for 2027/28, and the figures show how much of the money is already committed before a single pothole is filled.
+
+Adult and children's social care together account for almost half of the total. Housing and homelessness services take a further £150m, up 9% on last year, as demand for temporary accommodation keeps rising. By contrast, libraries, parks and leisure centres face a second year of cuts.
+
+Cllr James Whitmore, who chairs the finance committee, said the council had 'protected the services people depend on most'. Opposition councillors argue that the plans rely too heavily on one-off reserves.
+
+The budget will be put to a full council vote in February, after the by-election in November, according to figures supplied by PressLine.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-09-25T09:30:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5100</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Analysis: the council budget for 2027/28</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tag_CouncilBudget">
+  <rdf:type rdf:resource="#Tag"/>
+  <rdfs:label xml:lang="en">#councilbudget</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#comment_001">
+  <rdf:type rdf:resource="#Comment"/>
+  <commentOn rdf:resource="#news_001"/>
+  <writtenBy rdf:resource="#Jack_Wilson"/>
+  <commentText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Brilliant match, well done Rovers!</commentText>
+  <rdfs:label xml:lang="en">Jack's comment on the cup final story</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#South_West_England">
+  <rdf:type rdf:resource="#Region"/>
+  <locatedIn rdf:resource="#United_Kingdom"/>
+  <rdfs:label xml:lang="en">South West England</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#United_Kingdom">
+  <rdf:type rdf:resource="#Country"/>
+  <hasCapital rdf:resource="#London"/>
+  <rdfs:label xml:lang="en">United Kingdom</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RailFaresDebate2026">
+  <rdf:type rdf:resource="#PoliticalEvent"/>
+  <tookPlaceIn rdf:resource="#London"/>
+  <rdfs:label xml:lang="en">Commons debate on rail fares 2026</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_012">
+  <rdf:type rdf:resource="#Analysis"/>
+  <hasAuthor rdf:resource="#Aisha_Rahman"/>
+  <hasCategory rdf:resource="#Politics"/>
+  <hasTag rdf:resource="#tag_Transport"/>
+  <hasTag rdf:resource="#tag_CostOfLiving"/>
+  <mentions rdf:resource="#Edward_Fenwick"/>
+  <mentions rdf:resource="#Pennine_Rail"/>
+  <hasSource rdf:resource="#PressLine"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What the rail fares debate means for northern commuters</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Capping fare rises would save a typical Leeds commuter hundreds of pounds a year, but someone would have to pay for it.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">This week's Commons debate on rail fares did not change the law, but it did put a number on a problem many commuters feel every month.
+
+A typical annual season ticket on the Leeds line now costs just over £3,400. If fares had been capped at inflation for the past three years, it would cost around £400 less. For a household already squeezed by energy and food bills, that is a significant sum.
+
+The difficulty is that fares pay for a large part of running the railway. Operators such as Pennine Rail say lower fares would have to be matched by higher public subsidy, or by cuts elsewhere.
+
+Supporters of a cap, led by Edward Fenwick MP, argue that cheaper fares bring more passengers, which brings in more money overall. The evidence from other countries is mixed: it worked where trains were reliable, and failed where they were not.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-10T08:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4200</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Analysis: rail fares and northern commuters</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#West_Midlands">
+  <rdf:type rdf:resource="#Region"/>
+  <locatedIn rdf:resource="#United_Kingdom"/>
+  <rdfs:label xml:lang="en">West Midlands</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GreenEnergyExpo2026">
+  <rdf:type rdf:resource="#BusinessEvent"/>
+  <tookPlaceIn rdf:resource="#Bristol"/>
+  <rdfs:label xml:lang="en">Green Energy Expo 2026</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Greater_Manchester">
+  <rdf:type rdf:resource="#Region"/>
+  <locatedIn rdf:resource="#United_Kingdom"/>
+  <rdfs:label xml:lang="en">Greater Manchester</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#comment_004">
+  <rdf:type rdf:resource="#Comment"/>
+  <commentOn rdf:resource="#news_036"/>
+  <writtenBy rdf:resource="#Ben_Taylor"/>
+  <commentText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Third time this month my train has been cancelled. Compensation does not get me to work on time.</commentText>
+  <rdfs:label xml:lang="en">Ben's comment on the signal failure</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#West_Yorkshire">
+  <rdf:type rdf:resource="#Region"/>
+  <locatedIn rdf:resource="#United_Kingdom"/>
+  <rdfs:label xml:lang="en">West Yorkshire</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_015">
+  <rdf:type rdf:resource="#NewsArticle"/>
+  <hasAuthor rdf:resource="#Oliver_Bennett"/>
+  <hasCategory rdf:resource="#Business"/>
+  <hasTag rdf:resource="#tag_AI"/>
+  <hasTag rdf:resource="#tag_Startups"/>
+  <mentions rdf:resource="#Priya_Shah"/>
+  <mentions rdf:resource="#TechNova"/>
+  <aboutEvent rdf:resource="#TechNovaLaunch2026"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <relatedTo rdf:resource="#news_024"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TechNova unveils AI assistant for small businesses</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Manchester company says its new assistant can handle invoices, bookings and customer emails for firms with fewer than 50 staff.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Manchester technology company TechNova has launched an AI assistant aimed at small businesses, promising to cut the time owners spend on paperwork by up to a third.
+
+The assistant, called Ledger, can draft invoices, manage bookings and reply to routine customer emails. Chief executive Priya Shah said it had been tested by 120 firms across the North West, from hair salons to plumbing companies.
+
+'Small businesses do not have an IT department,' Shah said at the launch event. 'They need tools that work on day one and keep customer data safe.'
+
+Ledger will cost £29 a month. TechNova, founded in 2019, plans to double its Manchester workforce to 200 by the end of next year.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-10-05T12:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9100</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">News: TechNova launches AI assistant</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hannah_Brooks">
+  <rdf:type rdf:resource="#Reader"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hannah Brooks</fullName>
+  <rdfs:label xml:lang="en">Hannah Brooks</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#news_006">
+  <rdf:type rdf:resource="#OpinionColumn"/>
+  <hasAuthor rdf:resource="#Richard_Hale"/>
+  <hasCategory rdf:resource="#Society"/>
+  <publishedOn rdf:resource="#DailyBeacon"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Editor's column: why readers need slow news</title>
+  <summary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In a world of instant alerts, editor-in-chief Richard Hale argues that the most useful journalism is often the story that takes its time.</summary>
+  <body rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Every day the Beacon sends dozens of alerts to readers' phones. Some of them matter. Many could have waited an hour without anyone being worse off.
+
+Speed has its place: when a train line is closed or a storm is coming, you need to know now. But the stories that change how people understand their city, such as the council budget, the cost of housing and the future of local jobs, rarely fit into a single notification.
+
+That is why we are investing in longer pieces, explainers and analysis, even when they get fewer clicks on the first day. Slow news is not boring news. It is news that has been checked, explained and put in context.
+
+We would like to hear what you think. Tell us in the comments which stories you want us to spend more time on.</body>
+  <publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-09-26T18:00:00+01:00</publicationDate>
+  <viewsCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3100</viewsCount>
+  <readingTimeMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</readingTimeMinutes>
+  <isBreaking rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isBreaking>
+  <rdfs:label xml:lang="en">Column: why readers need slow news</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#comment_005">
+  <rdf:type rdf:resource="#Comment"/>
+  <commentOn rdf:resource="#news_016"/>
+  <writtenBy rdf:resource="#Omar_Farouk"/>
+  <commentText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Clearest explanation of energy bills I have read. Thank you.</commentText>
+  <rdfs:label xml:lang="en">Omar's comment on energy bills</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Omar_Farouk">
+  <rdf:type rdf:resource="#Reader"/>
+  <fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Omar Farouk</fullName>
+  <rdfs:label xml:lang="en">Omar Farouk</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#comment_003">
+  <rdf:type rdf:resource="#Comment"/>
+  <commentOn rdf:resource="#news_031"/>
+  <writtenBy rdf:resource="#Hannah_Brooks"/>
+  <commentText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Five minutes to charge? I would buy an electric car tomorrow if that was real.</commentText>
+  <rdfs:label xml:lang="en">Hannah's comment on the battery story</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#comment_007">
+  <rdf:type rdf:resource="#Comment"/>
+  <commentOn rdf:resource="#news_038"/>
+  <writtenBy rdf:resource="#Chloe_Evans"/>
+  <commentText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Donated to Hearth &amp; Home after reading this. Everyone who can should.</commentText>
+  <rdfs:label xml:lang="en">Chloe's comment on food bank demand</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Publication"/>
+    <rdf:Description rdf:about="#Person"/>
+    <rdf:Description rdf:about="#Organisation"/>
+    <rdf:Description rdf:about="#Category"/>
+    <rdf:Description rdf:about="#Tag"/>
+    <rdf:Description rdf:about="#Location"/>
+    <rdf:Description rdf:about="#Event"/>
+    <rdf:Description rdf:about="#Comment"/>
+    <rdf:Description rdf:about="#MediaFile"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#PhotoReport"/>
+    <rdf:Description rdf:about="#VideoReport"/>
+    <rdf:Description rdf:about="#Podcast"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Country"/>
+    <rdf:Description rdf:about="#Region"/>
+    <rdf:Description rdf:about="#City"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Photo"/>
+    <rdf:Description rdf:about="#Video"/>
+    <rdf:Description rdf:about="#Audio"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#PoliticalEvent"/>
+    <rdf:Description rdf:about="#SportsEvent"/>
+    <rdf:Description rdf:about="#CulturalEvent"/>
+    <rdf:Description rdf:about="#BusinessEvent"/>
+    <rdf:Description rdf:about="#ScientificEvent"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Politics"/>
+    <rdf:Description rdf:about="#Business"/>
+    <rdf:Description rdf:about="#Sport"/>
+    <rdf:Description rdf:about="#Technology"/>
+    <rdf:Description rdf:about="#Culture"/>
+    <rdf:Description rdf:about="#Science"/>
+    <rdf:Description rdf:about="#Society"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#NewsArticle"/>
+    <rdf:Description rdf:about="#Interview"/>
+    <rdf:Description rdf:about="#Analysis"/>
+    <rdf:Description rdf:about="#OpinionColumn"/>
+    <rdf:Description rdf:about="#Multimedia"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>

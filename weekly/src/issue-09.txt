@@ -1,0 +1,46 @@
+issue: 9
+from: 2026-10-05
+to: 2026-10-11
+note: A battery that charges in five minutes, a rail line that stopped for a morning and a course record in Leeds. This was the week the North made the national news. The week in short.
+
+## Technology | TechNova's Ledger goes on sale, free for the smallest firms for three months
+Oliver Bennett | Manchester | 2026-10-05
+TechNova has launched Ledger, an AI assistant that drafts invoices, manages bookings and answers routine customer emails. It costs £29 a month, but businesses with fewer than five staff can use it free for the first three months.
+
+Ledger works in English and Welsh. Chief executive Priya Shah said a version for charities would follow next year.
+
+## Society | Pennine Rail receives 3,400 compensation claims after the Leeds signal failure
+Daniel Hughes | Leeds | 2026-10-08
+Pennine Rail has received more than 3,400 compensation claims after Tuesday's signal failure near Leeds station, which led to more than 40 cancelled trains. Passengers delayed by more than 15 minutes can claim, and the company says it will pay within 28 days.
+
+The operator also said it would trial an AI system that predicts signal faults on the Leeds line from January.
+
+## Politics | MPs debate the rail fare cap, but there is no vote
+Aisha Rahman | London | 2026-10-06
+MPs debated Edward Fenwick's petition to cap rail fare rises at the rate of inflation for three hours on Tuesday, and 41 MPs spoke. The rail minister promised a review of how fares are set, with results by the spring, but the debate ended without a vote.
+
+## Science | Five-minute battery: Avon University applies for a patent
+Lucy Moore | Bristol | 2026-10-07
+Avon University has applied for a patent on the electrode material behind Prof Alan Reeves's new battery, which can charge to 80% in five minutes. The university says it is in talks with three manufacturers about making the material in larger amounts. Reeves said a battery for cars was 'at least five years away'.
+
+## Sport | Megan Ross breaks the Northern Half Marathon course record
+Emily Clarke | Leeds | 2026-10-11
+Megan Ross won the Northern Half Marathon in Leeds in a course record of 1 hour 9 minutes 42 seconds. Aoife Brennan of Liverpool was second in 1:11:50. More than 9,000 runners took part and raised an estimated £600,000 for charity. It was Ross's second win in Leeds in six weeks, after the Leeds 10K in August.
+
+## Business | Energy price cap to fall by about £50 a year in January
+Daniel Hughes | London | 2026-10-09
+The energy regulator says the price cap will fall by about 3% in January, cutting a typical household's yearly bill by about £50. Economist Dr Nina Patel said the cut was 'welcome but small', because wholesale prices have fallen far more since the spring.
+
+## Culture | Riverside Playhouse adds 12 shows after selling out its first season
+Lucy Moore | Manchester | 2026-10-10
+The Riverside Playhouse has sold 92% of the seats for its first season since reopening and added twelve extra performances of its play about the city's cotton mills. The theatre's director said one in four ticket buyers had never been to the theatre before.
+
+# Numbers of the week
+3,400 | compensation claims after the Leeds signal failure
+41 | MPs who spoke in the rail fares debate
+1:09:42 | Megan Ross's course record in the Northern Half Marathon
+
+# Coming up
+2026-10-16 | Nominations close for the Riverside ward by-election
+2026-10-21 | Prof Alan Reeves gives a free public lecture on fast-charging batteries in Bristol
+2026-10-22 | The Mersey Book Prize winner is announced in Liverpool

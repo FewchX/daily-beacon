@@ -1,0 +1,929 @@
+@prefix : <http://www.semanticweb.org/student/ontologies/2026/9/news-ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Individuals: publications (40) and reader comments.
+# Every story is fictional. Dates are in British Summer Time (+01:00).
+
+#################################################################
+#    Publications
+#################################################################
+
+### ---------- Politics ----------
+
+:news_005 rdf:type owl:NamedIndividual , :NewsArticle ;
+    :title "City Council by-election called for 12 November" ;
+    :summary "Voters in the city's Riverside ward will choose a new councillor on 12 November after the sitting member stood down for health reasons." ;
+    :body """A by-election for the City Council's Riverside ward will be held on 12 November, the council confirmed this afternoon.
+
+The seat became vacant after the sitting councillor stood down for health reasons last week. Nominations close on 16 October, and the result is expected in the early hours of 13 November.
+
+Cllr James Whitmore, who chairs the council's finance committee, said the vote would be 'a chance for residents to have their say on the budget and on housing'. Candidates are expected to be announced in the coming days.
+
+The council has a working majority of four seats, so the result will not change overall control.""" ;
+    :publicationDate "2026-09-29T14:10:00+01:00"^^xsd:dateTime ;
+    :viewsCount 9700 ;
+    :readingTimeMinutes 2 ;
+    :isBreaking true ;
+    :hasAuthor :Emily_Clarke ;
+    :hasCategory :Politics ;
+    :hasTag :tag_Elections ;
+    :mentions :James_Whitmore , :CityCouncil ;
+    :aboutEvent :CouncilByElection2026 ;
+    :hasSource :PressLine ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "News: council by-election called"@en .
+
+:news_009 rdf:type owl:NamedIndividual , :NewsArticle ;
+    :title "MPs debate cap on rail fare rises" ;
+    :summary "Backbench MPs from northern constituencies have called for annual rail fare rises to be capped at the rate of inflation." ;
+    :body """MPs have debated a proposal to cap annual rail fare increases at the rate of inflation, in a Commons debate led by backbencher Edward Fenwick.
+
+Fenwick told the House that commuters in the North were 'paying more every year for trains that are late, cancelled or overcrowded'. He cited figures showing that a season ticket between Leeds and Manchester had risen by almost a fifth in three years.
+
+Ministers said they understood the frustration but warned that a fixed cap could leave less money for investment in the network. Rail operator Pennine Rail said it supported 'a fair and predictable fares policy'.
+
+The debate was not followed by a vote, but campaigners hope it will put pressure on the government before next year's fares are set.""" ;
+    :publicationDate "2026-10-06T16:40:00+01:00"^^xsd:dateTime ;
+    :viewsCount 7600 ;
+    :readingTimeMinutes 3 ;
+    :isBreaking false ;
+    :hasAuthor :Aisha_Rahman ;
+    :editedBy :Martin_Doyle ;
+    :hasCategory :Politics ;
+    :hasTag :tag_Transport ;
+    :mentions :Edward_Fenwick , :UK_Parliament , :Pennine_Rail ;
+    :aboutEvent :RailFaresDebate2026 ;
+    :hasSource :PressLine ;
+    :publishedOn :DailyBeacon ;
+    :relatedTo :news_012 ;
+    rdfs:label "News: MPs debate rail fares"@en .
+
+:news_010 rdf:type owl:NamedIndividual , :Interview ;
+    :title "Edward Fenwick MP: 'Commuters in the North deserve a fair deal'" ;
+    :summary "Two days after leading a Commons debate on rail fares, Edward Fenwick explains why he thinks fares should never rise faster than wages." ;
+    :body """Edward Fenwick has spent most of his career in Parliament talking about trains. Two days after leading a Commons debate on fare rises, he sat down with the Beacon to explain why.
+
+'For a lot of my constituents, the train is not a lifestyle choice,' he said. 'It is how they get to work, to hospital appointments, to college. When fares go up faster than wages, they are effectively getting a pay cut.'
+
+Fenwick wants rises capped at the lower of inflation or average wage growth, and a single ticket that works across all operators in the North. He accepts this would cost money, but argues it would pay for itself if more people left their cars at home.
+
+Asked about Pennine Rail's recent problems, he said reliability had to come first: 'Cheap fares are no use if the train does not turn up.'""" ;
+    :publicationDate "2026-10-08T09:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 5400 ;
+    :readingTimeMinutes 10 ;
+    :isBreaking false ;
+    :hasAuthor :Aisha_Rahman ;
+    :hasInterviewee :Edward_Fenwick ;
+    :hasCategory :Politics ;
+    :hasTag :tag_Transport ;
+    :mentions :Pennine_Rail ;
+    :publishedOn :DailyBeacon ;
+    :relatedTo :news_009 ;
+    rdfs:label "Interview: Edward Fenwick MP on rail fares"@en .
+
+:news_011 rdf:type owl:NamedIndividual , :NewsArticle ;
+    :title "By-election candidates set out plans for city housing" ;
+    :summary "Four candidates are standing in the Riverside ward by-election, and housing has quickly become the main issue of the campaign." ;
+    :body """Four candidates have been confirmed for the Riverside ward by-election on 12 November, and all of them have put housing at the centre of their campaigns.
+
+At a packed hustings in a community centre on Saturday, residents asked about rising rents, long waiting lists for council homes and the condition of older tower blocks. Several candidates promised to push for more social housing on former industrial land near the river.
+
+Cllr James Whitmore, speaking for the council's ruling group, said the council was already building 600 new homes and would 'keep going further'. Opposition candidates said the target was too low.
+
+Polling stations will be open from 7am to 10pm on election day.""" ;
+    :publicationDate "2026-10-12T11:20:00+01:00"^^xsd:dateTime ;
+    :viewsCount 6100 ;
+    :readingTimeMinutes 3 ;
+    :isBreaking false ;
+    :hasAuthor :Emily_Clarke ;
+    :hasCategory :Politics ;
+    :hasTag :tag_Elections , :tag_Housing ;
+    :mentions :James_Whitmore , :CityCouncil ;
+    :aboutEvent :CouncilByElection2026 ;
+    :publishedOn :DailyBeacon ;
+    :relatedTo :news_005 ;
+    rdfs:label "News: by-election candidates and housing"@en .
+
+:news_012 rdf:type owl:NamedIndividual , :Analysis ;
+    :title "What the rail fares debate means for northern commuters" ;
+    :summary "Capping fare rises would save a typical Leeds commuter hundreds of pounds a year, but someone would have to pay for it." ;
+    :body """This week's Commons debate on rail fares did not change the law, but it did put a number on a problem many commuters feel every month.
+
+A typical annual season ticket on the Leeds line now costs just over £3,400. If fares had been capped at inflation for the past three years, it would cost around £400 less. For a household already squeezed by energy and food bills, that is a significant sum.
+
+The difficulty is that fares pay for a large part of running the railway. Operators such as Pennine Rail say lower fares would have to be matched by higher public subsidy, or by cuts elsewhere.
+
+Supporters of a cap, led by Edward Fenwick MP, argue that cheaper fares bring more passengers, which brings in more money overall. The evidence from other countries is mixed: it worked where trains were reliable, and failed where they were not.""" ;
+    :publicationDate "2026-10-10T08:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 4200 ;
+    :readingTimeMinutes 11 ;
+    :isBreaking false ;
+    :hasAuthor :Aisha_Rahman ;
+    :hasCategory :Politics ;
+    :hasTag :tag_Transport , :tag_CostOfLiving ;
+    :mentions :Edward_Fenwick , :Pennine_Rail ;
+    :hasSource :PressLine ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Analysis: rail fares and northern commuters"@en .
+
+:news_013 rdf:type owl:NamedIndividual , :OpinionColumn ;
+    :title "Why local by-elections deserve your vote" ;
+    :summary "Turnout in council by-elections is often below 25%. News editor Martin Doyle argues that is a mistake residents pay for later." ;
+    :body """When the Riverside ward goes to the polls on 12 November, history suggests that fewer than one in four eligible voters will take part. That is a shame, because few elections affect daily life as directly.
+
+Councillors decide where new homes are built, which libraries stay open and how quickly bins are collected. A single seat can tip a committee vote or change who chairs it.
+
+By-elections are also one of the few times when a small number of votes really can decide the result. In the last three in this city, the winning margin was under 200.
+
+So read the leaflets, go to a hustings if you can, and vote. The people who turn up get the council they asked for.""" ;
+    :publicationDate "2026-10-11T18:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 2900 ;
+    :readingTimeMinutes 6 ;
+    :isBreaking false ;
+    :hasAuthor :Martin_Doyle ;
+    :hasCategory :Politics ;
+    :hasTag :tag_Elections ;
+    :publishedOn :DailyBeacon ;
+    :relatedTo :news_011 ;
+    rdfs:label "Column: why local by-elections deserve your vote"@en .
+
+### ---------- Business ----------
+
+:news_003 rdf:type owl:NamedIndividual , :Analysis ;
+    :title "Council budget 2027/28: where the £1.2bn will be spent" ;
+    :summary "Social care and housing take the largest share of the City Council's £1.2bn budget, while libraries and parks face a second year of cuts." ;
+    :body """The City Council has published draft plans for its £1.2bn budget for 2027/28, and the figures show how much of the money is already committed before a single pothole is filled.
+
+Adult and children's social care together account for almost half of the total. Housing and homelessness services take a further £150m, up 9% on last year, as demand for temporary accommodation keeps rising. By contrast, libraries, parks and leisure centres face a second year of cuts.
+
+Cllr James Whitmore, who chairs the finance committee, said the council had 'protected the services people depend on most'. Opposition councillors argue that the plans rely too heavily on one-off reserves.
+
+The budget will be put to a full council vote in February, after the by-election in November, according to figures supplied by PressLine.""" ;
+    :publicationDate "2026-09-25T09:30:00+01:00"^^xsd:dateTime ;
+    :viewsCount 5100 ;
+    :readingTimeMinutes 15 ;
+    :isBreaking false ;
+    :hasAuthor :Oliver_Bennett ;
+    :hasCategory :Business ;
+    :hasTag :tag_CouncilBudget ;
+    :mentions :James_Whitmore , :CityCouncil ;
+    :hasSource :PressLine ;
+    :publishedOn :DailyBeacon ;
+    :relatedTo :news_005 ;
+    rdfs:label "Analysis: the council budget for 2027/28"@en .
+
+:news_014 rdf:type owl:NamedIndividual , :NewsArticle ;
+    :title "Severn Energy to create 400 jobs at Bristol battery plant" ;
+    :summary "The Bristol firm will build a £90m factory to make batteries for home solar systems, its chief executive announced at the Green Energy Expo." ;
+    :body """Severn Energy is to build a £90m factory in Bristol to make batteries for home solar panels, creating around 400 jobs when it opens in 2028.
+
+Chief executive Mark Ellison announced the plan at the Green Energy Expo in the city, saying demand for home energy storage had 'grown faster than anyone expected'. The plant will be built on a former warehouse site near the docks.
+
+The company, founded in 2012, currently employs 250 people. Ellison said most of the new roles would be in manufacturing and engineering, and that the firm would work with local colleges to train staff.
+
+Local business groups welcomed the announcement, which follows several years of job losses in the area's traditional industries.""" ;
+    :publicationDate "2026-09-30T10:15:00+01:00"^^xsd:dateTime ;
+    :viewsCount 11200 ;
+    :readingTimeMinutes 3 ;
+    :isBreaking false ;
+    :hasAuthor :Daniel_Hughes ;
+    :editedBy :Martin_Doyle ;
+    :hasCategory :Business ;
+    :hasTag :tag_Energy ;
+    :mentions :Mark_Ellison , :Severn_Energy ;
+    :aboutEvent :GreenEnergyExpo2026 ;
+    :publishedOn :DailyBeacon ;
+    :relatedTo :news_017 ;
+    rdfs:label "News: Severn Energy battery plant"@en .
+
+:news_015 rdf:type owl:NamedIndividual , :NewsArticle ;
+    :title "TechNova unveils AI assistant for small businesses" ;
+    :summary "The Manchester company says its new assistant can handle invoices, bookings and customer emails for firms with fewer than 50 staff." ;
+    :body """Manchester technology company TechNova has launched an AI assistant aimed at small businesses, promising to cut the time owners spend on paperwork by up to a third.
+
+The assistant, called Ledger, can draft invoices, manage bookings and reply to routine customer emails. Chief executive Priya Shah said it had been tested by 120 firms across the North West, from hair salons to plumbing companies.
+
+'Small businesses do not have an IT department,' Shah said at the launch event. 'They need tools that work on day one and keep customer data safe.'
+
+Ledger will cost £29 a month. TechNova, founded in 2019, plans to double its Manchester workforce to 200 by the end of next year.""" ;
+    :publicationDate "2026-10-05T12:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 9100 ;
+    :readingTimeMinutes 3 ;
+    :isBreaking false ;
+    :hasAuthor :Oliver_Bennett ;
+    :hasCategory :Business ;
+    :hasTag :tag_AI , :tag_Startups ;
+    :mentions :Priya_Shah , :TechNova ;
+    :aboutEvent :TechNovaLaunch2026 ;
+    :publishedOn :DailyBeacon ;
+    :relatedTo :news_024 ;
+    rdfs:label "News: TechNova launches AI assistant"@en .
+
+:news_016 rdf:type owl:NamedIndividual , :Analysis ;
+    :title "Why energy bills are not falling as fast as wholesale prices" ;
+    :summary "Wholesale gas prices have dropped by a quarter since the spring, but household bills have barely moved. We explain why." ;
+    :body """Wholesale gas prices have fallen by about a quarter since the spring, yet most households have seen only a small drop in their monthly energy bills. Readers have asked us why.
+
+The main reason is timing. Suppliers buy much of their energy months in advance, so today's bills still reflect the higher prices of last winter. The price cap is also reviewed only every three months.
+
+Bills also include costs that have nothing to do with wholesale prices: maintaining the network, government schemes and the cost of supporting customers in debt, which has risen sharply.
+
+Economist Dr Nina Patel says households should see a clearer fall in the new year. 'The direction is right, but people should not expect bills to return to where they were five years ago,' she said. Firms such as Bristol's Severn Energy argue that home batteries and solar panels are the best long-term protection against price spikes.""" ;
+    :publicationDate "2026-10-09T07:30:00+01:00"^^xsd:dateTime ;
+    :viewsCount 13400 ;
+    :readingTimeMinutes 12 ;
+    :isBreaking false ;
+    :hasAuthor :Daniel_Hughes ;
+    :hasCategory :Business ;
+    :hasTag :tag_Energy , :tag_CostOfLiving ;
+    :mentions :Nina_Patel , :Severn_Energy ;
+    :hasSource :PressLine ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Analysis: why energy bills are slow to fall"@en .
+
+:news_017 rdf:type owl:NamedIndividual , :Interview ;
+    :title "Mark Ellison: 'Bristol can lead Britain's battery industry'" ;
+    :summary "The day after announcing 400 new jobs, Severn Energy's chief executive talks about skills, supply chains and why he chose Bristol." ;
+    :body """Mark Ellison started Severn Energy in a garage in 2012 with two colleagues and a loan from his parents. This week he announced a £90m factory.
+
+Why Bristol? 'Because the people are here,' he said. 'We have two universities, a port and a lot of engineers who used to work in aerospace. That is exactly the mix you need.'
+
+Ellison admits that the biggest risk is the supply of raw materials, most of which come from outside Europe. Severn Energy is working with researchers to design batteries that use less lithium.
+
+He is also frank about skills: 'We could hire 400 people tomorrow if they had the right training. That is why we are paying for apprenticeships ourselves.'""" ;
+    :publicationDate "2026-10-01T09:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 3800 ;
+    :readingTimeMinutes 9 ;
+    :isBreaking false ;
+    :hasAuthor :Daniel_Hughes ;
+    :hasInterviewee :Mark_Ellison ;
+    :hasCategory :Business ;
+    :hasTag :tag_Energy ;
+    :mentions :Severn_Energy ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Interview: Mark Ellison of Severn Energy"@en .
+
+:news_018 rdf:type owl:NamedIndividual , :Podcast ;
+    :title "The Beacon Briefing: the cost of living this autumn" ;
+    :summary "Daniel Hughes and economist Dr Nina Patel discuss energy bills, food prices and what households can do before winter." ;
+    :body """In this episode of The Beacon Briefing, business correspondent Daniel Hughes is joined by independent economist Dr Nina Patel.
+
+They talk about why energy bills are falling more slowly than wholesale prices, how food inflation is affecting families in different parts of the country, and which support schemes are still open for the winter.
+
+Episode length: 29 minutes.""" ;
+    :publicationDate "2026-10-09T07:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 3600 ;
+    :isBreaking false ;
+    :hasAuthor :Daniel_Hughes ;
+    :hasCategory :Business ;
+    :hasTag :tag_CostOfLiving ;
+    :mentions :Nina_Patel ;
+    :hasMedia :audio_002 ;
+    :publishedOn :DailyBeacon ;
+    :relatedTo :news_016 ;
+    rdfs:label "Podcast: the cost of living this autumn"@en .
+
+### ---------- Sport ----------
+
+:news_001 rdf:type owl:NamedIndividual , :NewsArticle ;
+    :title "Northbridge Rovers win County Cup final 2-1" ;
+    :summary "A late header from captain Tom Hargreaves gave Northbridge Rovers their first County Cup in 23 years in front of a sell-out Manchester crowd." ;
+    :body """Northbridge Rovers are County Cup winners for the first time since 2003 after a 2-1 victory in a tense final in Manchester on Monday evening.
+
+The Rovers fell behind early in the second half but equalised from the penalty spot on 64 minutes. With extra time looming, captain Tom Hargreaves rose highest at the far post to head in a corner in the 88th minute.
+
+'This club has waited a long time for a night like this,' Hargreaves said after lifting the trophy. 'The fans never stopped singing, and I think that carried us over the line.'
+
+The club, founded in 1898, will parade the cup through the city at the weekend.""" ;
+    :publicationDate "2026-09-28T21:45:00+01:00"^^xsd:dateTime ;
+    :viewsCount 15400 ;
+    :readingTimeMinutes 3 ;
+    :isBreaking true ;
+    :hasAuthor :Emily_Clarke ;
+    :editedBy :Richard_Hale ;
+    :hasCategory :Sport ;
+    :hasTag :tag_Football ;
+    :mentions :Tom_Hargreaves , :Northbridge_Rovers ;
+    :aboutEvent :CountyCupFinal2026 ;
+    :hasMedia :photo_001 ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "News: Northbridge Rovers win the County Cup"@en .
+
+:news_007 rdf:type owl:NamedIndividual , :VideoReport ;
+    :title "Watch: highlights of the County Cup final" ;
+    :summary "Three minutes of highlights from Northbridge Rovers' 2-1 win, including Tom Hargreaves's late winner." ;
+    :body """Relive the key moments of Northbridge Rovers' County Cup final victory in Manchester: the opening goal against the run of play, the penalty that brought the Rovers level and captain Tom Hargreaves's header two minutes from the end of normal time.
+
+The video also includes the trophy presentation and the celebrations with supporters at the final whistle.""" ;
+    :publicationDate "2026-09-29T08:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 12800 ;
+    :isBreaking false ;
+    :hasAuthor :Emily_Clarke ;
+    :hasCategory :Sport ;
+    :hasTag :tag_Football ;
+    :mentions :Tom_Hargreaves , :Northbridge_Rovers ;
+    :aboutEvent :CountyCupFinal2026 ;
+    :hasMedia :video_001 ;
+    :publishedOn :DailyBeacon ;
+    :relatedTo :news_001 ;
+    rdfs:label "Video: County Cup final highlights"@en .
+
+:news_019 rdf:type owl:NamedIndividual , :NewsArticle ;
+    :title "Harbour Town hold cup winners Northbridge Rovers to 1-1 draw" ;
+    :summary "Kieran Walsh's second-half equaliser earned Harbour Town a point against the County Cup holders in Liverpool." ;
+    :body """Harbour Town came from behind to draw 1-1 with Northbridge Rovers in Liverpool, ending the cup winners' run of four straight wins.
+
+Rovers took the lead before half-time through a deflected shot, and looked comfortable until the hour mark. Then Harbour Town winger Kieran Walsh cut inside from the left and curled a shot into the top corner.
+
+Rovers captain Tom Hargreaves had a late header cleared off the line, the closest either side came to a winner.
+
+'We showed a lot of character,' Walsh said. 'Nobody gave us a chance against the cup winners.' The result leaves Harbour Town fifth in the table, two points behind Rovers.""" ;
+    :publicationDate "2026-10-04T19:10:00+01:00"^^xsd:dateTime ;
+    :viewsCount 8800 ;
+    :readingTimeMinutes 3 ;
+    :isBreaking false ;
+    :hasAuthor :Emily_Clarke ;
+    :editedBy :Martin_Doyle ;
+    :hasCategory :Sport ;
+    :hasTag :tag_Football ;
+    :mentions :Kieran_Walsh , :Tom_Hargreaves , :Harbour_Town_FC , :Northbridge_Rovers ;
+    :aboutEvent :LeagueMatch_HarbourTown_Rovers ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "News: Harbour Town 1-1 Northbridge Rovers"@en .
+
+:news_020 rdf:type owl:NamedIndividual , :NewsArticle ;
+    :title "Megan Ross wins Northern Half Marathon in course record" ;
+    :summary "The Aire Valley Harriers runner finished in 1:09:42 to win the Leeds race by more than two minutes." ;
+    :body """Megan Ross of Aire Valley Harriers won the Northern Half Marathon in Leeds this morning in a course record of 1 hour 9 minutes 42 seconds.
+
+Ross, 27, broke away from the leading group after eight miles and finished more than two minutes ahead of her nearest rival. The previous record had stood since 2019.
+
+'I felt strong on the hills and just decided to go for it,' she said. 'Running in front of a home crowd made the last mile easy.'
+
+More than 9,000 runners took part, raising an estimated £600,000 for charity. Ross now hopes to be selected for next year's European Championships.""" ;
+    :publicationDate "2026-10-11T13:30:00+01:00"^^xsd:dateTime ;
+    :viewsCount 10400 ;
+    :readingTimeMinutes 2 ;
+    :isBreaking false ;
+    :hasAuthor :Emily_Clarke ;
+    :hasCategory :Sport ;
+    :hasTag :tag_Athletics ;
+    :mentions :Megan_Ross , :Aire_Valley_Harriers ;
+    :aboutEvent :NorthernHalfMarathon2026 ;
+    :publishedOn :DailyBeacon ;
+    :relatedTo :news_021 ;
+    rdfs:label "News: Megan Ross wins the Northern Half Marathon"@en .
+
+:news_021 rdf:type owl:NamedIndividual , :PhotoReport ;
+    :title "In pictures: the Northern Half Marathon" ;
+    :summary "From the crowded start line to Megan Ross's record-breaking finish: the best photos from today's race in Leeds." ;
+    :body """More than 9,000 runners filled the streets of Leeds for the Northern Half Marathon, cheered on by crowds along the route.
+
+Our photographer Grace Holloway followed the race from the start line to the finish, where Megan Ross of Aire Valley Harriers broke the course record.""" ;
+    :publicationDate "2026-10-11T18:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 7300 ;
+    :readingTimeMinutes 3 ;
+    :isBreaking false ;
+    :hasAuthor :Grace_Holloway ;
+    :hasCategory :Sport ;
+    :hasTag :tag_Athletics ;
+    :mentions :Megan_Ross ;
+    :aboutEvent :NorthernHalfMarathon2026 ;
+    :hasMedia :photo_004 , :photo_005 ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Photo report: Northern Half Marathon"@en .
+
+:news_022 rdf:type owl:NamedIndividual , :Interview ;
+    :title "Tom Hargreaves: 'Winning the cup was a dream come true'" ;
+    :summary "The Northbridge Rovers captain talks about his late winner, growing up near the ground and what comes next for the club." ;
+    :body """Tom Hargreaves grew up three streets away from Northbridge Rovers' ground. On Monday night he scored the goal that brought the County Cup back to the club for the first time in 23 years.
+
+'I have watched the replay about fifty times,' he admitted. 'When the ball hit the net I did not know where to run. I just wanted to find my family in the stand.'
+
+Hargreaves, 29, joined the Rovers' academy at the age of nine. He says the cup win belongs to the whole community: 'People have stuck with this club through some hard years. This is for them.'
+
+Next up is the league, where the Rovers sit third. 'The cup is great, but we want more,' he said.""" ;
+    :publicationDate "2026-10-02T09:30:00+01:00"^^xsd:dateTime ;
+    :viewsCount 6900 ;
+    :readingTimeMinutes 6 ;
+    :isBreaking false ;
+    :hasAuthor :Emily_Clarke ;
+    :hasInterviewee :Tom_Hargreaves ;
+    :hasCategory :Sport ;
+    :hasTag :tag_Football ;
+    :mentions :Northbridge_Rovers ;
+    :publishedOn :DailyBeacon ;
+    :relatedTo :news_001 ;
+    rdfs:label "Interview: Tom Hargreaves on the cup win"@en .
+
+### ---------- Technology ----------
+
+:news_002 rdf:type owl:NamedIndividual , :Interview ;
+    :title "Expert interview: how AI will change the UK job market" ;
+    :summary "Dr Helen Carter of Avon University says AI will reshape far more jobs than it replaces, and that retraining needs to start now." ;
+    :body """Speaking after the AI in Business Summit in London, Dr Helen Carter, an AI researcher at Avon University, told the Beacon that the biggest change will be inside existing jobs rather than in mass redundancies.
+
+'Most roles will not disappear, but most roles will change,' she said. 'Accountants, nurses and lawyers will all spend less time on paperwork. The risk is that people are not given the training to use the new tools well.'
+
+Carter pointed to Manchester firm TechNova, whose chief executive Priya Shah presented at the summit, as an example of a company building tools for small businesses rather than replacing staff.
+
+She called for a national retraining fund paid for jointly by employers and government, and warned that regions outside London could fall behind without it.""" ;
+    :publicationDate "2026-09-27T10:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 8200 ;
+    :readingTimeMinutes 12 ;
+    :isBreaking false ;
+    :hasAuthor :Oliver_Bennett ;
+    :hasInterviewee :Helen_Carter ;
+    :hasCategory :Technology ;
+    :hasTag :tag_AI ;
+    :mentions :TechNova , :Priya_Shah ;
+    :aboutEvent :AISummit2026 ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Interview: AI and the UK job market"@en .
+
+:news_008 rdf:type owl:NamedIndividual , :Podcast ;
+    :title "The Beacon Briefing: what the AI summit means for UK businesses" ;
+    :summary "Oliver Bennett unpacks the AI in Business Summit: what was announced, who was there and what it means for firms outside London." ;
+    :body """In this episode of The Beacon Briefing, technology correspondent Oliver Bennett looks back at the AI in Business Summit in London.
+
+He explains the main announcements, why Manchester's TechNova attracted so much attention, and what small businesses should do now if they want to use AI tools without putting customer data at risk.
+
+Episode length: 26 minutes.""" ;
+    :publicationDate "2026-10-02T07:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 4300 ;
+    :isBreaking false ;
+    :hasAuthor :Oliver_Bennett ;
+    :hasCategory :Technology ;
+    :hasTag :tag_AI ;
+    :mentions :TechNova ;
+    :aboutEvent :AISummit2026 ;
+    :hasMedia :audio_001 ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Podcast: The Beacon Briefing on the AI summit"@en .
+
+:news_023 rdf:type owl:NamedIndividual , :NewsArticle ;
+    :title "Pennine Rail to trial AI that predicts signal failures" ;
+    :summary "After a day of disruption on the Leeds line, the operator says sensors and machine learning could spot faults before they stop trains." ;
+    :body """Pennine Rail will trial an AI system that predicts signal failures before they happen, the operator announced, a day after a fault caused hours of delays around Leeds.
+
+The system uses sensors fitted to signalling equipment to measure temperature, vibration and power use. Machine learning software then looks for patterns that have come before past failures, so engineers can be sent out early.
+
+Managing director Laura Bishop said the trial would start on the Leeds line in January. 'Yesterday was not good enough for our passengers,' she said. 'We need to fix problems before they cause delays, not after.'
+
+Similar systems have reduced signal faults by up to 30% on railways in other countries, according to the company.""" ;
+    :publicationDate "2026-10-07T15:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 5200 ;
+    :readingTimeMinutes 3 ;
+    :isBreaking false ;
+    :hasAuthor :Oliver_Bennett ;
+    :hasCategory :Technology ;
+    :hasTag :tag_AI , :tag_Transport ;
+    :mentions :Pennine_Rail , :Laura_Bishop ;
+    :aboutEvent :LeedsSignalFailure2026 ;
+    :publishedOn :DailyBeacon ;
+    :relatedTo :news_036 ;
+    rdfs:label "News: Pennine Rail AI trial"@en .
+
+:news_024 rdf:type owl:NamedIndividual , :VideoReport ;
+    :title "Watch: TechNova's new AI assistant in action" ;
+    :summary "We asked TechNova to show us how its Ledger assistant handles a real small business's invoices and bookings." ;
+    :body """In this video, TechNova's product team demonstrates Ledger, the AI assistant for small businesses launched in Manchester this week.
+
+We follow a Manchester bakery as it uses the assistant to send invoices, confirm a large wedding order and reply to customer emails, and ask what happens when the AI gets something wrong.""" ;
+    :publicationDate "2026-10-05T16:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 6400 ;
+    :isBreaking false ;
+    :hasAuthor :Oliver_Bennett ;
+    :hasCategory :Technology ;
+    :hasTag :tag_AI , :tag_Startups ;
+    :mentions :TechNova ;
+    :aboutEvent :TechNovaLaunch2026 ;
+    :hasMedia :video_002 ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Video: TechNova's AI assistant"@en .
+
+:news_025 rdf:type owl:NamedIndividual , :Analysis ;
+    :title "Can the North become Britain's next tech hub?" ;
+    :summary "Investment in Manchester and Leeds tech firms has doubled in five years, but London still attracts most of the money. We look at what is holding the North back." ;
+    :body """Five years ago, a technology start-up in Manchester or Leeds struggled to raise more than a few hundred thousand pounds without moving to London. Today the picture is changing.
+
+Investment in northern tech firms has roughly doubled since 2021, according to industry figures. Companies such as TechNova, which launched an AI assistant for small businesses this month, show that firms can grow without leaving the region.
+
+But London still attracts around two-thirds of all UK tech investment. Founders in the North point to three problems: fewer local investors, a shortage of experienced engineers and slow transport links between cities.
+
+TechNova's chief executive, Priya Shah, says the answer is to work together: 'Manchester, Leeds and Liverpool are each too small on their own. Together, we are as big as many European capitals.'""" ;
+    :publicationDate "2026-10-11T08:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 4700 ;
+    :readingTimeMinutes 14 ;
+    :isBreaking false ;
+    :hasAuthor :Oliver_Bennett ;
+    :hasCategory :Technology ;
+    :hasTag :tag_Startups ;
+    :mentions :TechNova , :Priya_Shah ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Analysis: can the North become a tech hub?"@en .
+
+:news_026 rdf:type owl:NamedIndividual , :OpinionColumn ;
+    :title "Guest column: AI will not replace journalists, but it will change them" ;
+    :summary "AI researcher Dr Helen Carter argues that newsrooms should use AI for the boring work so reporters can spend more time on the stories that matter." ;
+    :body """Every few months a new headline announces that artificial intelligence is about to replace journalists. I do not believe it, and the evidence does not support it.
+
+What AI can do well is the routine work: transcribing interviews, summarising long reports, checking figures against official data. Those tasks take up hours of a reporter's week.
+
+What it cannot do is knock on doors, earn the trust of a source or decide which story matters to a community. Those are human skills, and they will become more valuable, not less.
+
+The real danger is not that AI replaces journalists. It is that news organisations use it to cut costs instead of improving their reporting. Readers should hold them to account.""" ;
+    :publicationDate "2026-10-13T18:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 8900 ;
+    :readingTimeMinutes 7 ;
+    :isBreaking false ;
+    :hasAuthor :Helen_Carter ;
+    :hasCategory :Technology ;
+    :hasTag :tag_AI ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Guest column: AI and journalism"@en .
+
+### ---------- Culture ----------
+
+:news_004 rdf:type owl:NamedIndividual , :PhotoReport ;
+    :title "In pictures: the City Summer Festival" ;
+    :summary "Fireworks, open-air concerts and street food: photographer Grace Holloway captures the closing night of Manchester's City Summer Festival." ;
+    :body """More than 80,000 people came into Manchester city centre for the final weekend of the City Summer Festival, which ends tonight with a fireworks display over the canal.
+
+Our photographer Grace Holloway spent the final day among the crowds, from the open-air concert stage to the food stalls that stayed busy all afternoon.
+
+Organisers said this year's festival had been the biggest since it began, helped by a fortnight of dry weather.""" ;
+    :publicationDate "2026-08-30T20:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 23000 ;
+    :readingTimeMinutes 4 ;
+    :isBreaking false ;
+    :hasAuthor :Grace_Holloway ;
+    :hasCategory :Culture ;
+    :hasTag :tag_CityFestival ;
+    :aboutEvent :CityFestival2026 ;
+    :hasMedia :photo_002 , :photo_003 ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Photo report: City Summer Festival"@en .
+
+:news_027 rdf:type owl:NamedIndividual , :NewsArticle ;
+    :title "Midlands Book Fair opens with record ticket sales" ;
+    :summary "More than 35,000 tickets have been sold for this year's fair in Birmingham, which features over 200 authors." ;
+    :body """The Midlands Book Fair opened in Birmingham with record ticket sales, as organisers reported more than 35,000 visitors booked across the ten-day programme.
+
+This year's fair features over 200 authors, from debut novelists to well-known names, along with a new strand of events for teenagers and a series of talks on writing about the region's industrial history.
+
+Organisers said free tickets for schools had been especially popular, with 4,000 pupils expected to attend.
+
+The fair runs until 28 September at venues across the city centre.""" ;
+    :publicationDate "2026-09-19T10:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 4100 ;
+    :readingTimeMinutes 2 ;
+    :isBreaking false ;
+    :hasAuthor :Lucy_Moore ;
+    :hasCategory :Culture ;
+    :hasTag :tag_Books ;
+    :aboutEvent :MidlandsBookFair2026 ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "News: Midlands Book Fair opens"@en .
+
+:news_028 rdf:type owl:NamedIndividual , :PhotoReport ;
+    :title "In pictures: the Harbourside Jazz Weekend" ;
+    :summary "Bands on boats, crowds on the quays: Grace Holloway's photos from Bristol's Harbourside Jazz Weekend." ;
+    :body """Bristol's harbourside was filled with music this weekend as more than 60 bands played on stages, in pubs and even on boats moored along the quays.
+
+Grace Holloway spent the final evening on the water's edge, as the crowds stayed long after sunset for the closing performances.""" ;
+    :publicationDate "2026-09-20T21:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 9800 ;
+    :readingTimeMinutes 3 ;
+    :isBreaking false ;
+    :hasAuthor :Grace_Holloway ;
+    :hasCategory :Culture ;
+    :hasTag :tag_Music ;
+    :aboutEvent :HarbourJazzWeekend2026 ;
+    :hasMedia :photo_006 , :photo_007 ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Photo report: Harbourside Jazz Weekend"@en .
+
+:news_029 rdf:type owl:NamedIndividual , :OpinionColumn ;
+    :title "Why local festivals matter more than ever" ;
+    :summary "From book fairs to jazz weekends, local festivals bring money and life to city centres. Culture reporter Lucy Moore says councils should protect them." ;
+    :body """In the past month I have been to a book fair in Birmingham, a jazz weekend in Bristol and a summer festival in Manchester. Each was full, each was cheap or free to attend, and each relied on a mix of volunteers, small grants and goodwill.
+
+Festivals like these are easy to cut when budgets are tight. They are not statutory services, and they do not appear on most lists of priorities. But they fill hotels, cafés and shops, and they give people a reason to come back into city centres.
+
+They also do something harder to measure: they make a place feel like it belongs to the people who live there.
+
+Councils facing difficult budgets should think twice before treating culture as a luxury.""" ;
+    :publicationDate "2026-09-24T18:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 2600 ;
+    :readingTimeMinutes 6 ;
+    :isBreaking false ;
+    :hasAuthor :Lucy_Moore ;
+    :hasCategory :Culture ;
+    :hasTag :tag_Music , :tag_Books ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Column: why local festivals matter"@en .
+
+:news_030 rdf:type owl:NamedIndividual , :Podcast ;
+    :title "The Beacon Briefing: autumn's best festivals and new books" ;
+    :summary "Lucy Moore looks back at a busy festival season and picks the new books worth reading this autumn." ;
+    :body """In this episode of The Beacon Briefing, culture reporter Lucy Moore reviews the summer and early autumn festival season, from the Midlands Book Fair in Birmingham to the Harbourside Jazz Weekend in Bristol.
+
+She also recommends five new books for the long evenings ahead, including two debut novels set in the North of England.
+
+Episode length: 23 minutes.""" ;
+    :publicationDate "2026-10-03T07:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 2100 ;
+    :isBreaking false ;
+    :hasAuthor :Lucy_Moore ;
+    :hasCategory :Culture ;
+    :hasTag :tag_Books , :tag_Music ;
+    :aboutEvent :MidlandsBookFair2026 ;
+    :hasMedia :audio_003 ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Podcast: festivals and new books"@en .
+
+### ---------- Science ----------
+
+:news_031 rdf:type owl:NamedIndividual , :NewsArticle ;
+    :title "Avon University team builds battery that charges in five minutes" ;
+    :summary "Researchers in Bristol say their new battery design could charge an electric car to 80% in five minutes without overheating." ;
+    :body """Scientists at Avon University in Bristol have built a prototype battery that can be charged to 80% in five minutes, according to a study published today.
+
+The team, led by Prof Alan Reeves, used a new type of electrode material that lets electric charge move more quickly without causing the battery to overheat. In laboratory tests, the cells kept more than 90% of their capacity after 2,000 charging cycles.
+
+'This is still a prototype, but it shows that very fast charging does not have to damage the battery,' Reeves said. 'The next step is to make the material cheaply and at scale.'
+
+The research could be used in electric cars and home energy storage. Severn Energy, which is building a battery factory in Bristol, said it would follow the work closely.""" ;
+    :publicationDate "2026-10-06T09:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 16800 ;
+    :readingTimeMinutes 3 ;
+    :isBreaking false ;
+    :hasAuthor :Lucy_Moore ;
+    :editedBy :Martin_Doyle ;
+    :hasCategory :Science ;
+    :hasTag :tag_Research , :tag_Energy ;
+    :mentions :Alan_Reeves , :Avon_University , :Severn_Energy ;
+    :aboutEvent :BatteryStudy2026 ;
+    :publishedOn :DailyBeacon ;
+    :relatedTo :news_032 , :news_014 ;
+    rdfs:label "News: the five-minute battery"@en .
+
+:news_032 rdf:type owl:NamedIndividual , :Interview ;
+    :title "Prof Alan Reeves on the five-minute battery" ;
+    :summary "The scientist behind this week's battery breakthrough explains how it works, what could go wrong and when it might reach our cars." ;
+    :body """Prof Alan Reeves has spent 15 years trying to make batteries charge faster. This week his team at Avon University published the results that made headlines around the country.
+
+How does it work? 'Think of a battery as a car park,' he said. 'Charging is cars driving in. Our new electrode is like adding more entrances, so everyone can get in at once without a traffic jam, and without the heat that causes damage.'
+
+Reeves is careful not to overpromise. The material is still expensive, and it has only been tested in small cells. 'If everything goes well, you might see it in cars in seven or eight years,' he said. 'In science, everything rarely goes well.'
+
+He praised the PhD students who did most of the laboratory work, and called for more stable funding for long-term research.""" ;
+    :publicationDate "2026-10-08T10:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 7700 ;
+    :readingTimeMinutes 11 ;
+    :isBreaking false ;
+    :hasAuthor :Lucy_Moore ;
+    :hasInterviewee :Alan_Reeves ;
+    :hasCategory :Science ;
+    :hasTag :tag_Research ;
+    :mentions :Avon_University ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Interview: Prof Alan Reeves on the battery"@en .
+
+:news_033 rdf:type owl:NamedIndividual , :NewsArticle ;
+    :title "Northern Science Fair draws 20,000 pupils to Leeds" ;
+    :summary "Schoolchildren from across the North built robots, tested water samples and quizzed scientists at this year's fair." ;
+    :body """More than 20,000 pupils from over 300 schools visited the Northern Science Fair in Leeds this week, making it the largest event in the fair's history.
+
+Children built simple robots, tested river water for pollution and watched live experiments on the main stage. Researchers from universities across the North ran workshops on topics from space to artificial intelligence.
+
+Dr Helen Carter of Avon University, who gave the opening talk, said events like the fair were vital: 'Many of these children have never met a scientist. Today they met dozens, and some of them will become scientists themselves.'
+
+The organisers hope to add a second venue next year.""" ;
+    :publicationDate "2026-09-17T16:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 3300 ;
+    :readingTimeMinutes 2 ;
+    :isBreaking false ;
+    :hasAuthor :Lucy_Moore ;
+    :hasCategory :Science ;
+    :hasTag :tag_Education , :tag_Research ;
+    :mentions :Helen_Carter , :Avon_University ;
+    :aboutEvent :NorthernScienceFair2026 ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "News: Northern Science Fair"@en .
+
+:news_034 rdf:type owl:NamedIndividual , :Analysis ;
+    :title "How Britain's coastline is changing, and what it means for seaside towns" ;
+    :summary "Rising seas and stronger storms are eating away at parts of the coast faster than expected. We look at the science and the choices facing coastal communities." ;
+    :body """Parts of England's coastline are retreating by several metres a year, and new research suggests the pace will increase as sea levels rise and winter storms become stronger.
+
+A review of satellite and survey data by geographers at Avon University found that soft cliffs on the east and south coasts are among the most at risk. In some places, homes that were hundreds of metres from the edge a century ago are now only a few metres away.
+
+The choices are difficult. Sea walls can protect towns, but they are expensive and can move the problem further along the coast. In some areas, planners now talk about 'managed retreat': helping communities move inland over decades.
+
+Scientists stress that the future is not fixed. How much the sea rises depends largely on how quickly global emissions fall.""" ;
+    :publicationDate "2026-10-12T08:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 5600 ;
+    :readingTimeMinutes 13 ;
+    :isBreaking false ;
+    :hasAuthor :Lucy_Moore ;
+    :hasCategory :Science ;
+    :hasTag :tag_Climate , :tag_Research ;
+    :mentions :Avon_University ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Analysis: Britain's changing coastline"@en .
+
+:news_035 rdf:type owl:NamedIndividual , :VideoReport ;
+    :title "Watch: inside Avon University's battery lab" ;
+    :summary "Prof Alan Reeves shows us the equipment his team used to build a battery that charges in five minutes." ;
+    :body """Go behind the scenes at Avon University's battery laboratory in Bristol, where Prof Alan Reeves and his team built a prototype cell that can be charged to 80% in five minutes.
+
+The video shows how the new electrode material is made, how the cells are tested over thousands of charging cycles, and why the team keeps a fire blanket next to every bench.""" ;
+    :publicationDate "2026-10-07T12:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 8300 ;
+    :isBreaking false ;
+    :hasAuthor :Lucy_Moore ;
+    :hasCategory :Science ;
+    :hasTag :tag_Research ;
+    :mentions :Alan_Reeves , :Avon_University ;
+    :aboutEvent :BatteryStudy2026 ;
+    :hasMedia :video_003 ;
+    :publishedOn :DailyBeacon ;
+    :relatedTo :news_031 ;
+    rdfs:label "Video: inside the battery lab"@en .
+
+### ---------- Society ----------
+
+:news_006 rdf:type owl:NamedIndividual , :OpinionColumn ;
+    :title "Editor's column: why readers need slow news" ;
+    :summary "In a world of instant alerts, editor-in-chief Richard Hale argues that the most useful journalism is often the story that takes its time." ;
+    :body """Every day the Beacon sends dozens of alerts to readers' phones. Some of them matter. Many could have waited an hour without anyone being worse off.
+
+Speed has its place: when a train line is closed or a storm is coming, you need to know now. But the stories that change how people understand their city, such as the council budget, the cost of housing and the future of local jobs, rarely fit into a single notification.
+
+That is why we are investing in longer pieces, explainers and analysis, even when they get fewer clicks on the first day. Slow news is not boring news. It is news that has been checked, explained and put in context.
+
+We would like to hear what you think. Tell us in the comments which stories you want us to spend more time on.""" ;
+    :publicationDate "2026-09-26T18:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 3100 ;
+    :readingTimeMinutes 7 ;
+    :isBreaking false ;
+    :hasAuthor :Richard_Hale ;
+    :hasCategory :Society ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Column: why readers need slow news"@en .
+
+:news_036 rdf:type owl:NamedIndividual , :NewsArticle ;
+    :title "Signal failure causes hours of delays on Leeds rail line" ;
+    :summary "Trains between Leeds and Manchester were cancelled or delayed for most of the morning after a signalling fault near Leeds station." ;
+    :body """Thousands of commuters faced delays of up to three hours this morning after a signal failure near Leeds station brought services on the Leeds line to a standstill.
+
+Pennine Rail cancelled more than 40 trains between 6am and 11am, and passengers were advised not to travel. Replacement buses were sent, but long queues formed outside the station.
+
+The fault was caused by a failed power supply to a set of signals. Engineers fixed it shortly before midday, but the knock-on effects lasted into the afternoon.
+
+Managing director Laura Bishop apologised to passengers and said anyone delayed by more than 15 minutes could claim compensation.""" ;
+    :publicationDate "2026-10-06T08:45:00+01:00"^^xsd:dateTime ;
+    :viewsCount 14100 ;
+    :readingTimeMinutes 2 ;
+    :isBreaking true ;
+    :hasAuthor :Aisha_Rahman ;
+    :editedBy :Martin_Doyle ;
+    :hasCategory :Society ;
+    :hasTag :tag_Transport ;
+    :mentions :Pennine_Rail , :Laura_Bishop ;
+    :aboutEvent :LeedsSignalFailure2026 ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "News: signal failure on the Leeds line"@en .
+
+:news_037 rdf:type owl:NamedIndividual , :NewsArticle ;
+    :title "Burst water main closes streets in Birmingham city centre" ;
+    :summary "Several streets are closed and some shops and homes are without water after a large main burst in the early hours." ;
+    :body """Several streets in Birmingham city centre are closed this morning after a large water main burst in the early hours, flooding roads and pavements.
+
+Water was reported running down the street at about 3am. Engineers isolated the main by 6am, but some homes and businesses in the area are still without water or have low pressure.
+
+Police have asked drivers to avoid the area, and several bus routes have been diverted. Shops on the affected streets are expected to stay closed for most of the day.
+
+The water company said repairs could take up to 24 hours and that bottled water would be handed out to affected residents.""" ;
+    :publicationDate "2026-10-13T07:50:00+01:00"^^xsd:dateTime ;
+    :viewsCount 11900 ;
+    :readingTimeMinutes 2 ;
+    :isBreaking true ;
+    :hasAuthor :Aisha_Rahman ;
+    :hasCategory :Society ;
+    :hasTag :tag_LocalNews ;
+    :aboutEvent :BirminghamWaterMain2026 ;
+    :publishedOn :DailyBeacon ;
+    :relatedTo :news_039 ;
+    rdfs:label "News: burst water main in Birmingham"@en .
+
+:news_038 rdf:type owl:NamedIndividual , :Analysis ;
+    :title "Food bank demand up by a third: what is driving it?" ;
+    :summary "A Birmingham food bank says it is feeding a third more people than a year ago. Many of them are in work." ;
+    :body """Hearth & Home Food Bank in Birmingham handed out more than 2,800 food parcels last month, a third more than in the same month last year.
+
+The biggest change is who is coming through the door. A growing share of visitors are in work, often in part-time or insecure jobs, but still cannot cover rent, energy and food at the same time.
+
+Economist Dr Nina Patel says the figures fit a wider pattern. 'Prices have stopped rising so fast, but they have not come down,' she said. 'Families on low incomes are still paying much more for essentials than they were three years ago, and many have used up their savings.'
+
+The charity, founded in 2011, says donations have also risen but not fast enough. It is asking for tinned food, toiletries and volunteers ahead of winter.""" ;
+    :publicationDate "2026-10-03T08:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 6800 ;
+    :readingTimeMinutes 10 ;
+    :isBreaking false ;
+    :hasAuthor :Aisha_Rahman ;
+    :hasCategory :Society ;
+    :hasTag :tag_CostOfLiving ;
+    :mentions :Hearth_Food_Bank , :Nina_Patel ;
+    :publishedOn :DailyBeacon ;
+    :relatedTo :news_040 ;
+    rdfs:label "Analysis: food bank demand"@en .
+
+:news_039 rdf:type owl:NamedIndividual , :PhotoReport ;
+    :title "In pictures: Birmingham's flooded streets after burst main" ;
+    :summary "Water rushing over pavements and engineers at work: photos from this morning's burst main in Birmingham city centre." ;
+    :body """Grace Holloway was in Birmingham city centre this morning as water from a burst main flowed through the streets.
+
+Her photos show the scale of the flooding and the engineers who worked through the morning to isolate the main and begin repairs.""" ;
+    :publicationDate "2026-10-13T13:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 8700 ;
+    :readingTimeMinutes 3 ;
+    :isBreaking false ;
+    :hasAuthor :Grace_Holloway ;
+    :hasCategory :Society ;
+    :hasTag :tag_LocalNews ;
+    :aboutEvent :BirminghamWaterMain2026 ;
+    :hasMedia :photo_008 , :photo_009 ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Photo report: Birmingham burst main"@en .
+
+:news_040 rdf:type owl:NamedIndividual , :OpinionColumn ;
+    :title "Editor's column: what our readers told us about the cost of living" ;
+    :summary "More than 1,500 readers answered our survey about household finances. Editor-in-chief Richard Hale shares what we learned." ;
+    :body """Last month we asked readers to tell us how rising prices were affecting them. More than 1,500 of you replied, and many of the answers were difficult to read.
+
+Almost half of you said you had cut back on heating last winter. One in five said you had skipped meals so that children or other family members could eat. Many of you are in full-time work.
+
+These answers will shape our coverage in the months ahead. We will keep explaining what is happening to prices and bills, and we will keep reporting on the people and organisations, such as local food banks, trying to help.
+
+Thank you to everyone who took the time to reply.""" ;
+    :publicationDate "2026-10-10T18:00:00+01:00"^^xsd:dateTime ;
+    :viewsCount 3900 ;
+    :readingTimeMinutes 5 ;
+    :isBreaking false ;
+    :hasAuthor :Richard_Hale ;
+    :hasCategory :Society ;
+    :hasTag :tag_CostOfLiving ;
+    :publishedOn :DailyBeacon ;
+    rdfs:label "Column: readers on the cost of living"@en .
+
+#################################################################
+#    Reader comments
+#################################################################
+
+:comment_001 rdf:type owl:NamedIndividual , :Comment ;
+    :commentOn :news_001 ;
+    :writtenBy :Jack_Wilson ;
+    :commentText "Brilliant match, well done Rovers!" ;
+    rdfs:label "Jack's comment on the cup final story"@en .
+
+:comment_002 rdf:type owl:NamedIndividual , :Comment ;
+    :commentOn :news_002 ;
+    :writtenBy :Chloe_Evans ;
+    :commentText "Really interesting interview, looking forward to part two." ;
+    rdfs:label "Chloe's comment on the AI interview"@en .
+
+:comment_003 rdf:type owl:NamedIndividual , :Comment ;
+    :commentOn :news_031 ;
+    :writtenBy :Hannah_Brooks ;
+    :commentText "Five minutes to charge? I would buy an electric car tomorrow if that was real." ;
+    rdfs:label "Hannah's comment on the battery story"@en .
+
+:comment_004 rdf:type owl:NamedIndividual , :Comment ;
+    :commentOn :news_036 ;
+    :writtenBy :Ben_Taylor ;
+    :commentText "Third time this month my train has been cancelled. Compensation does not get me to work on time." ;
+    rdfs:label "Ben's comment on the signal failure"@en .
+
+:comment_005 rdf:type owl:NamedIndividual , :Comment ;
+    :commentOn :news_016 ;
+    :writtenBy :Omar_Farouk ;
+    :commentText "Clearest explanation of energy bills I have read. Thank you." ;
+    rdfs:label "Omar's comment on energy bills"@en .
+
+:comment_006 rdf:type owl:NamedIndividual , :Comment ;
+    :commentOn :news_020 ;
+    :writtenBy :Jack_Wilson ;
+    :commentText "Brilliant run by Megan, the whole street was cheering." ;
+    rdfs:label "Jack's comment on the half marathon"@en .
+
+:comment_007 rdf:type owl:NamedIndividual , :Comment ;
+    :commentOn :news_038 ;
+    :writtenBy :Chloe_Evans ;
+    :commentText "Donated to Hearth & Home after reading this. Everyone who can should." ;
+    rdfs:label "Chloe's comment on food bank demand"@en .
