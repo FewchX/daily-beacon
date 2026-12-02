@@ -9,6 +9,9 @@ searches both the ontology and ten PDF issues of The Beacon Weekly, a digest of 
 Live: https://beacon.vkolesnikov.work. The site is open; the chat asks for a password, because it
 spends a free Gemini quota.
 
+How it all works, part by part, with diagrams and code excerpts (38 pages):
+[How_The_Daily_Beacon_works.pdf](How_The_Daily_Beacon_works.pdf).
+
 ![Home page: the "Breaking" and "Popular" labels are inferred by the reasoner](docs/screenshots/home.png)
 
 ![Ask the Beacon: the answer links every claim to a website story or to a page of a PDF issue](docs/screenshots/ask.png)
@@ -25,6 +28,7 @@ frontend/   React + TypeScript + Vite
 deploy/     systemd service, nginx site and scripts for a Linux server
 docs/       screenshots/ for this README
 Schema.tldraw   a board with the architecture and the RAG pipeline (open it in tldraw)
+How_The_Daily_Beacon_works.pdf   the explainer: ontology, reasoner, backend, website, PDFs, RAG
 ```
 
 ## What you need
